@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#1d5566">
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="120" fill="#1d5566"/>
+    <text x="60" y="70" font-family="sans-serif" font-size="34" font-weight="900" fill="#fbf9f4" text-anchor="middle">D</text>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; overflow-wrap: anywhere; }
+  html, body { margin: 0; padding: 0; max-width: 100%; overflow-anchor: none; }
+  html { overflow-y: scroll; overflow-x: hidden; }
+  body { overflow-x: hidden; }
+  .nav-link { color: #4a5145; font-weight: 500; border-bottom: 2px solid transparent; }
+  .nav-link:hover, .nav-link.is-open { color: #1d5566; font-weight: 700; border-bottom: 2px solid #5e93a1; }
+  .story-item:hover { background: #f4f1e9; color: #1d5566; }
+  .nav5a { position:relative; color:#4a5145; font-weight:500; }
+  .nav5a .ul { position:absolute; left:0; bottom:0; height:2px; width:0%; background:#1d5566; transition:width .25s ease; }
+  .nav5a:hover { color:#1d5566; font-weight:700; }
+  .nav5a:hover .ul { width:100%; }
+  .nav5a.is-active { color:#1d5566; font-weight:700; }
+  .nav5a.is-active .ul { width:100%; }
+  body { background: var(--field, #ffffff); font-family: 'Zen Kaku Gothic New','Noto Sans JP',sans-serif; color: #2b312a; -webkit-font-smoothing: antialiased; }
+  h1,h2,h3,h4,p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  input, textarea { font-family: inherit; }
+  @keyframes heroFadeA { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes heroVideoZoom { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
+  @keyframes placentaFadeMid { 0%, 30% { opacity: 0; } 37%, 63% { opacity: 1; } 70%, 100% { opacity: 0; } }
+  @keyframes placentaFadeLast { 0%, 63% { opacity: 0; } 70%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes rocketFly { 0%, 100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-6px,-14px) rotate(-4deg); } }
+  .rocket-bob-inner { animation: rocketFly 2.4s ease-in-out infinite; }
+  .rocket-bob-inner.frozen { animation: none; }
+  @media (min-width: 901px) { .tanegashima-bg { background-size: cover !important; background-repeat: no-repeat !important; background-position: center 35% !important; } }
+</style>
+</helmet>
+
+<div style="{{ zoomStyle }}">
+<div style="min-height:100vh; display:flex; flex-direction:column; background:var(--field, #ffffff);">
+
+  <!-- ===================== HEADER ===================== -->
+  <div style="position:sticky; top:0; z-index:50;">
+    <div style="background:var(--brand,#1d5566); color:#dbe8ea; padding:{{ topBarPad }}; display:{{ topBarDisplay }}; flex-direction:{{ topBarDir }}; flex-wrap:wrap; justify-content:{{ topBarJustify }}; align-items:center; gap:{{ topBarGap }}; font-size:{{ topBarFontSize }}; line-height:1.5; text-align:center;">
+      <span style="color:#aecdd2; display:{{ hoursDisplay }}; line-height:1; display:flex; align-items:center;">{{ L.hours }}</span>
+      <a href="tel:03-6413-6813" style="display:flex; align-items:center; gap:7px; color:#fff; text-decoration:none; font-weight:700; line-height:1;">
+        <span style="font-size:15px; line-height:1;">✆</span>
+        <span style="font-family:'DM Mono',monospace; font-size:17px; display:{{ phoneTextDisplay }}; line-height:1;">03-6413-6813</span>
+        
+      </a>
+      <span style="width:1px; height:16px; background:rgba(255,255,255,.28); display:{{ topBarDividerDisplay }};"></span>
+      <span onClick="{{ toggleLang }}" style="cursor:pointer; display:flex; align-items:center; gap:6px; color:#fff; font-weight:700; line-height:1;">
+        <span style="font-size:15px; line-height:1;">🌐</span><span style="line-height:1;">{{ toggleLabel }}</span>
+      </span>
+    </div>
+    <header style="display:flex; align-items:stretch; justify-content:space-between; padding:{{ headerPad }}; background:var(--headerbg, rgba(255,255,255,.94)); backdrop-filter:blur(8px); border-bottom:1px solid #e0dccf;">
+      <div onClick="{{ goHome }}" style="cursor:pointer; display:flex; align-items:center; gap:10px; flex-shrink:0;">
+        <img src="dard-logo.gif" alt="DARD logo" style="height:{{ logoSize }}; width:auto; display:block;">
+        <div style="display:flex; flex-direction:column;">
+          <div style="font-weight:900; font-size:{{ brandNameSize }}; letter-spacing:.06em; color:var(--brand,#1d5566); line-height:1.05; white-space:nowrap;">{{ L.brandName }}</div>
+          <div style="font-size:12px; color:#7a8067; letter-spacing:.02em; white-space:nowrap; display:{{ brandSubDisplay }};"><span style="color: rgb(29, 85, 102); font-size:18px; font-weight: 900; letter-spacing: 1.6px">D</span>omestic <span style="color: rgb(29, 85, 102); font-size:18px; font-weight: 900; letter-spacing: 1.6px">A</span>nimal&nbsp;<span style="color: rgb(29, 85, 102); font-size:18px; font-weight: 900; letter-spacing: 1.6px">R</span>esource&nbsp;<span style="color: rgb(29, 85, 102); font-size:18px; font-weight: 900; letter-spacing: 1.6px">D</span>evelopment</div>
+        </div>
+      </div>
+      <div style="display:{{ navDisplay }}; align-items:center; gap:16px; flex-shrink:0;">
+        <sc-for list="{{ navBefore }}" as="item" hint-placeholder-count="3">
+          <span onClick="{{ item.onClick }}" class="nav5a{{ item.activeClass }}" style="cursor:pointer; flex-shrink:0; font-size:14px; padding-bottom:4px; white-space:nowrap;">{{ item.label }}<span class="ul"></span></span>
+        </sc-for>
+        <div style="position:relative; display:flex; align-items:center;" onMouseEnter="{{ openStoryMenu }}" onMouseLeave="{{ closeStoryMenu }}">
+          <span class="nav5a{{ storyActiveClass }}" style="cursor:pointer; flex-shrink:0; font-size:14px; padding-bottom:4px; white-space:nowrap;">{{ L.navStory }}<span class="ul"></span></span>
+          <div style="display:{{ storyMenuDisplay }}; position:absolute; top:100%; left:0; padding-top:10px; z-index:999;">
+            <div style="background:#fff; border:1px solid #e0dccf; border-radius:8px; box-shadow:0 12px 28px rgba(0,0,0,.12); min-width:150px; overflow:hidden;">
+              <div onClick="{{ goStory2 }}" class="story-item" style="padding:12px 18px; font-size:14.5px; color:#2b312a; cursor:pointer; white-space:nowrap;">{{ L.whatIsDardQ }}</div>
+              <div onClick="{{ goStoryThrombin }}" class="story-item" style="padding:12px 18px; font-size:14.5px; color:#2b312a; cursor:pointer; white-space:nowrap; border-top:1px solid #e5e1d3;">{{ L.storyThrombin }}</div>
+              <div onClick="{{ goStoryPlacenta }}" class="story-item" style="padding:12px 18px; font-size:14.5px; color:#2b312a; cursor:pointer; white-space:nowrap; border-top:1px solid #e5e1d3;">{{ L.storyPlacenta }}</div>
+            </div>
+          </div>
+        </div>
+        <sc-for list="{{ navAfter }}" as="item" hint-placeholder-count="2">
+          <span onClick="{{ item.onClick }}" class="nav5a{{ item.activeClass }}" style="cursor:pointer; flex-shrink:0; font-size:14px; padding-bottom:4px; white-space:nowrap;">{{ item.label }}<span class="ul"></span></span>
+        </sc-for>
+        <span onClick="{{ goContact }}" style="cursor:pointer; background:{{ accent }}; color:#f4f1e9; padding:9px 20px; border-radius:{{ br }}; font-weight:700; font-size:14.5px; white-space:nowrap; flex-shrink:0;">{{ L.contact }}</span>
+      </div>
+      <div onClick="{{ toggleMobileNav }}" style="display:{{ hamburgerDisplay }}; align-self:center; flex-direction:column; justify-content:center; gap:5px; width:32px; height:32px; cursor:pointer; flex-shrink:0;">
+        <span style="display:block; height:2px; background:var(--brand,#1d5566); border-radius:2px;"></span>
+        <span style="display:block; height:2px; background:var(--brand,#1d5566); border-radius:2px;"></span>
+        <span style="display:block; height:2px; background:var(--brand,#1d5566); border-radius:2px;"></span>
+      </div>
+    </header>
+    <div style="display:{{ mobileMenuDisplay }}; flex-direction:column; background:#fff; border-bottom:1px solid #e0dccf; padding:8px 20px 16px;">
+      <sc-for list="{{ navBefore }}" as="item" hint-placeholder-count="3">
+        <span onClick="{{ item.onClick }}" style="cursor:pointer; padding:14px 0; font-size:16px; font-weight:{{ item.weight }}; color:{{ item.color }}; border-bottom:1px solid #e5e1d3;">{{ item.label }}</span>
+      </sc-for>
+      <div style="padding:14px 0 0; font-size:16px; font-weight:700; color:#2b312a;">{{ L.navStory }}</div>
+      <div onClick="{{ goStory2 }}" style="cursor:pointer; padding:12px 0 12px 16px; font-size:15px; color:#5a5f56; border-bottom:1px solid #e5e1d3;">{{ L.whatIsDard }}</div>
+      <div onClick="{{ goStoryThrombin }}" style="cursor:pointer; padding:12px 0 12px 16px; font-size:15px; color:#5a5f56; border-bottom:1px solid #e5e1d3;">{{ L.storyThrombin }}</div>
+      <div onClick="{{ goStoryPlacenta }}" style="cursor:pointer; padding:12px 0 12px 16px; font-size:15px; color:#5a5f56; border-bottom:1px solid #e5e1d3;">{{ L.storyPlacenta }}</div>
+      <sc-for list="{{ navAfter }}" as="item" hint-placeholder-count="2">
+        <span onClick="{{ item.onClick }}" style="cursor:pointer; padding:14px 0; font-size:16px; font-weight:{{ item.weight }}; color:{{ item.color }}; border-bottom:1px solid #e5e1d3;">{{ item.label }}</span>
+      </sc-for>
+      <span onClick="{{ goContact }}" style="cursor:pointer; background:{{ accent }}; color:#f4f1e9; padding:13px 20px; border-radius:{{ br }}; font-weight:700; font-size:15.5px; text-align:center; margin-top:16px;">{{ L.contact }}</span>
+    </div>
+  </div>
+
+  <!-- ===================== HOME ===================== -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main style="flex:1;">
+    <!-- hero -->
+    <section style="position:relative; height:{{ heroHeight }}; min-height:420px; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:{{ heroPad }}; text-align:center;">
+      <div style="position:absolute; inset:0; background-image:url('hero-daisetsuzan.jpg'); background-size:cover; background-position:center;"></div>
+      <div style="position:absolute; inset:0; background-image:url('hero-farm.jpg'); background-size:cover; background-position:center 70%; animation:heroFadeA 10s ease-in-out infinite;"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(rgba(43,55,42,.34),rgba(43,55,42,.54));"></div>
+      <div style="max-width:760px; position:relative; display:flex; flex-direction:column; align-items:center;">
+        <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:var(--eyebrow,#cfe4e6); text-transform:uppercase; margin-bottom:18px;">Made in Japan · Since 2000</div>
+        <h1 style="font-size:{{ heroTitleSize }}; line-height:1.34; font-weight:900; color:#fbf9f4; white-space:nowrap;">{{ L.heroTitle }}</h1>
+        <p style="font-size:clamp(9px,3.33vw,18px); line-height:1.9; color:var(--tint,#e9f2f3); margin-top:22px; max-width:620px; white-space:pre;">{{ L.heroP }}</p>
+        <div onClick="{{ goStory2 }}" style="display:inline-block; margin-top:32px; padding:18px 40px; background:rgba(251,249,244,0.12); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1.5px solid #fbf9f4; border-radius:999px; color:#fbf9f4; font-size:19px; font-weight:700; white-space:nowrap; cursor:pointer; transition:transform 0.2s ease;" style-hover="transform:scale(1.04); background:rgba(251,249,244,0.22);">{{ L.whatIsDardQ }}</div>
+      </div>
+    </section>
+
+    <!-- news -->
+    <section id="news-section" style="padding:{{ newsPad }}; max-width:1280px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.2em; color:var(--brand2,#5e93a1); text-transform:uppercase;">News &amp; Topics</div>
+          <h2 style="font-size:33px; font-weight:900; color:#2b312a; margin-top:12px; white-space:{{ wsPre }};">{{ L.newsH }}</h2>
+        </div>
+      </div>
+      <div style="margin-top:28px; max-height:308px; overflow-y:auto;">
+        <sc-for list="{{ news }}" as="post" hint-placeholder-count="5">
+          <div onClick="{{ post.onClick }}" style="cursor:pointer; display:flex; align-items:center; gap:16px; padding:18px 4px; border-top:1px solid #e5e1d3;">
+            <span style="font-family:'DM Mono',monospace; font-size:14px; color:#5e93a1; flex:0 0 100px;">{{ post.date }}</span>
+            <span style="background:#e9f2f3; color:#1d5566; font-size:12px; font-weight:700; padding:3px 12px; border-radius:999px; flex:0 0 auto; white-space:nowrap;">{{ post.tag }}</span>
+            <span style="font-size:16px; color:#2b312a; flex:1;">{{ post.title }}</span>
+            <span style="color:#1d5566; font-size:19px;">›</span>
+          </div>
+        </sc-for>
+        <div style="border-top:1px solid #e5e1d3;"></div>
+      </div>
+    </section>
+
+    <!-- products preview -->
+    <section style="padding:{{ prodPreviewPad }}; max-width:1280px; margin:0 auto;">
+      <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.2em; color:var(--brand2,#5e93a1); text-transform:uppercase; padding-top:0;">Products</div>
+      <div style="display:flex; flex-direction:{{ productsHeadDir }}; justify-content:space-between; align-items:{{ productsHeadAlign }}; gap:{{ productsHeadGap }};">
+        <h2 style="font-size:37px; font-weight:900; color:#2b312a; margin-top:12px; white-space:{{ wsPre }};">{{ L.prodH }}</h2>
+        <span onClick="{{ goProducts }}" style="cursor:pointer; font-size:15px; font-weight:700; color:{{ accent }}; border-bottom:1.5px solid {{ accent }}; padding-bottom:3px;">{{ L.viewDetails }}</span>
+      </div>
+      <div style="display:grid; grid-template-columns:{{ prodGrid4 }}; gap:22px; margin-top:34px;">
+        <div style="background:var(--card,#fbf9f4); border:1px solid #e0dccf; border-radius:8px; overflow:hidden;"><div style="height:160px; background-image:url('pharma-materials.jpg'); background-size:cover; background-position:center;"></div><div style="padding:22px;"><div style="font-weight:700; font-size:18px; color:var(--brand,#1d5566); white-space:{{ wsPre }};">{{ L.pcard1t }}</div><p style="font-size:14px; color:#333333; line-height:1.7; margin-top:8px; white-space:{{ wsPre }};">{{ L.pcard1d }}</p></div></div>
+        <div style="background:var(--card,#fbf9f4); border:1px solid #e0dccf; border-radius:8px; overflow:hidden;"><div style="height:160px; background-image:url('cosmetic-materials.jpg'); background-size:cover; background-position:center;"></div><div style="padding:22px;"><div style="font-weight:700; font-size:18px; color:var(--brand,#1d5566); white-space:{{ wsPre }};">{{ L.pcard2t }}</div><p style="font-size:14px; color:#333333; line-height:1.7; margin-top:8px; white-space:{{ wsPre }};">{{ L.pcard2d }}</p></div></div>
+        <div style="background:var(--card,#fbf9f4); border:1px solid #e0dccf; border-radius:8px; overflow:hidden;"><div style="height:160px; background-image:url('health-food-materials.jpg'); background-size:cover; background-position:center;"></div><div style="padding:22px;"><div style="font-weight:700; font-size:18px; color:var(--brand,#1d5566); white-space:{{ wsPre }};">{{ L.pcard3t }}</div><p style="font-size:14px; color:#333333; line-height:1.7; margin-top:8px; white-space:{{ wsPre }};">{{ L.pcard3d }}</p></div></div>
+        <div style="background:var(--card,#fbf9f4); border:1px solid #e0dccf; border-radius:8px; overflow:hidden;"><div style="height:160px; background-image:url('research-materials.jpg'); background-size:cover; background-position:center;"></div><div style="padding:22px;"><div style="font-weight:700; font-size:18px; color:var(--brand,#1d5566); white-space:{{ wsPre }};">{{ L.pcard4t }}</div><p style="font-size:14px; color:#333333; line-height:1.7; margin-top:8px; white-space:{{ wsPre }};">{{ L.pcard4d }}</p></div></div>
+      </div>
+    </section>
+
+    <!-- placenta feature -->
+    <section style="display:grid; grid-template-columns:{{ placentaGrid }}; background:{{ accent }}; color:#f4f1e9;">
+      <div style="padding:{{ sectionPad }};">
+        <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.2em; color:var(--gold,#b9cdd2); text-transform:uppercase;">DOMESTIC THROMBIN &amp; PLACENTA</div>
+        <h2 style="font-size:{{ plHSize }}; font-weight:900; margin-top:14px; line-height:1.4; white-space:nowrap;">{{ L.plH }}</h2>
+        <p style="font-size:16px; line-height:1.95; color:#e4e8db; margin-top:20px; max-width:560px; white-space:{{ wsPre }};">{{ L.plP }}</p>
+        <span onClick="{{ goStoryPlacenta }}" style="cursor:pointer; display:inline-block; margin-top:26px; font-size:15px; font-weight:700; color:#fbf9f4; border-bottom:1.5px solid rgba(244,241,233,.6); padding-bottom:3px;">{{ L.viewDetails }}</span>
+      </div>
+      <div style="position:relative; overflow:hidden; min-height:400px;">
+        <div style="position:absolute; inset:0; background-image:url('placenta-piglets.jpg'); background-size:cover; background-position:center;"></div>
+        <div style="position:absolute; inset:0; background-image:url('placenta-cow.jpg'); background-size:cover; background-position:center; animation:placentaFadeMid 15s ease-in-out infinite;"></div>
+        <div style="position:absolute; inset:0; background-image:url('placenta-horse.jpg'); background-size:cover; background-position:center; animation:placentaFadeLast 15s ease-in-out infinite;"></div>
+      </div>
+    </section>
+
+  </main>
+  </sc-if>
+
+  <!-- ===================== ROCKET BANNER (home only) ===================== -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="position:fixed; right:20px; bottom:20px; z-index:45; display:flex; flex-direction:column; align-items:center; gap:6px; overflow:visible; pointer-events:none;">
+      <div class="rocket-bob-inner{{ rocketFrozenClass }}" onClick="{{ launchRocket }}" style="display:inline-block; cursor:pointer; pointer-events:auto; transform:{{ rocketBobFreeze }};">
+        <img src="rocket.png" alt="{{ L.rocketBannerLabel }}" style="{{ rocketImgStyle }}">
+      </div>
+      <span onClick="{{ launchRocket }}" style="cursor:pointer; pointer-events:auto; {{ rocketLabelStyle }}">{{ L.rocketBannerLabel }}</span>
+    </div>
+  </sc-if>
+
+  <!-- ===================== NEWS DETAIL ===================== -->
+  <sc-if value="{{ isNewsDetail }}" hint-placeholder-val="{{ false }}">
+  <main style="flex:1;">
+    <section style="padding:72px 60px; max-width:820px; margin:0 auto;">
+      <span onClick="{{ backToHome }}" style="cursor:pointer; font-size:14px; font-weight:700; color:var(--brand,#1d5566); border-bottom:1.5px solid var(--brand,#1d5566); padding-bottom:2px;">‹ {{ L.lblBack }}</span>
+      <div style="display:flex; align-items:center; gap:16px; margin-top:28px;">
+        <span style="font-family:'DM Mono',monospace; font-size:14px; color:#5e93a1;">{{ currentNews.date }}</span>
+        <span style="background:#e9f2f3; color:#1d5566; font-size:12px; font-weight:700; padding:3px 12px; border-radius:999px;">{{ currentNews.tag }}</span>
+      </div>
+      <h1 style="font-size:29px; font-weight:900; color:#2b312a; line-height:1.6; margin-top:18px; white-space:{{ wsPre }};">{{ currentNews.title }}</h1>
+      <p style="font-size:16.5px; color:#333333; line-height:2.1; margin-top:28px; white-space:{{ wsPre }};">{{ currentNews.body }}</p>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== CONCEPT ===================== -->
+  <sc-if value="{{ isConcept }}" hint-placeholder-val="{{ true }}">
+  <main style="flex:1;">
+    <section style="position:relative; background:linear-gradient(rgba(43,55,42,.22),rgba(43,55,42,.32)),url('kaimondake.jpg'); background-size:cover; background-position:center 48%; display:flex; flex-direction:column; justify-content:center; padding:{{ innerHeroPad }};">
+      <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:var(--eyebrow,#cfe4e6); text-transform:uppercase;">Concept</div>
+      <h1 style="font-size:{{ innerHeroTitleSize }}; font-weight:900; color:#fbf9f4; margin-top:12px; white-space:nowrap;">{{ L.conceptH1 }}</h1>
+    </section>
+    <section style="padding:{{ sectionPad }}; max-width:1040px; margin:0 auto; text-align:center;">
+      <h2 style="font-size: clamp(23px, 5.6vw,33px); font-weight:900; color:#2b312a; line-height:1.6; white-space:{{ wsPre }};">{{ L.conceptH2 }}</h2>
+      <p style="font-size:17px; line-height:2.1; color:#333333; margin-top:28px; white-space:{{ wsPre }};"><sc-for list="{{ conceptSegments }}" as="seg" hint-placeholder-count="1"><span style="font-weight:{{ seg.weight }};">{{ seg.text }}</span></sc-for></p>
+    </section>
+    <section style="padding:0 {{ sidePad }} 88px; max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:28px;">
+      <div style="background:#fbf9f4; border:1px solid #e0dccf; border-radius:12px; padding:44px;">
+        <div style="font-family:'DM Mono',monospace; font-size:13px; letter-spacing:.18em; color:var(--brand2,#5e93a1); text-transform:uppercase;">Purpose</div>
+        <h3 style="font-size:24px; font-weight:900; color:var(--brand,#1d5566); margin-top:10px; white-space:{{ wsPre }};">{{ L.purposeH }}</h3>
+        <p style="font-size:16px; color:#333333; line-height:2.1; margin-top:16px; white-space:{{ wsPre }};">{{ L.purposeP }}</p>
+      </div>
+      <div style="background:#fbf9f4; border:1px solid #e0dccf; border-radius:12px; padding:44px;">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+          <div>
+            <div style="font-family:'DM Mono',monospace; font-size:13px; letter-spacing:.18em; color:var(--brand2,#5e93a1); text-transform:uppercase;">Symbol</div>
+            <h3 style="font-size:24px; font-weight:900; color:var(--brand,#1d5566); margin-top:10px; white-space:{{ wsPre }};">{{ L.symbolH }}</h3>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center; margin-top:24px;">
+          <img src="dard-logo.gif" alt="DARD symbol mark" style="height:83px; width:auto; display:block;">
+        </div><p style="font-size:16px; color:#333333; line-height:2.1; margin-top:24px; white-space:{{ wsPre }};">{{ L.symbolP }}{{ L.symbolPHighlight }}</p>
+        <div style="text-align:right;"><span onClick="{{ goRocket }}" style="cursor:pointer; display:inline-block; margin-top:20px; font-size:15px; font-weight:700; color:var(--brand,#1d5566); border-bottom:1.5px solid var(--brand,#1d5566); padding-bottom:2px;">{{ L.rocketLink }}</span></div>
+        
+      </div>
+      <div style="background:var(--brand,#1d5566); border-radius:12px; padding:44px; color:#f4f1e9;">
+        <div style="font-family:'DM Mono',monospace; font-size:13px; letter-spacing:.18em; color:var(--gold,#b9cdd2); text-transform:uppercase;">5S Activity</div>
+        <h3 style="font-size:24px; font-weight:900; margin-top:10px; white-space:{{ wsPre }};">{{ L.fiveSH }}</h3>
+        <p style="font-size:16px; color:#e4e8db; line-height:2.1; margin-top:16px; white-space:{{ wsPre }};">{{ L.fiveSP }}</p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:24px;">
+          <div style="display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:baseline; padding:12px 0; border-top:1px solid rgba(255,255,255,.16);"><span style="font-weight:900; color:var(--gold,#b9cdd2);">{{ L.s5a1k }}</span><span style="font-size:15.5px; color:#e4e8db;">{{ L.s5a1v }}</span></div>
+          <div style="display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:baseline; padding:12px 0; border-top:1px solid rgba(255,255,255,.16);"><span style="font-weight:900; color:var(--gold,#b9cdd2);">{{ L.s5a2k }}</span><span style="font-size:15.5px; color:#e4e8db;">{{ L.s5a2v }}</span></div>
+          <div style="display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:baseline; padding:12px 0; border-top:1px solid rgba(255,255,255,.16);"><span style="font-weight:900; color:var(--gold,#b9cdd2);">{{ L.s5a3k }}</span><span style="font-size:15.5px; color:#e4e8db;">{{ L.s5a3v }}</span></div>
+          <div style="display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:baseline; padding:12px 0; border-top:1px solid rgba(255,255,255,.16);"><span style="font-weight:900; color:var(--gold,#b9cdd2);">{{ L.s5a4k }}</span><span style="font-size:15.5px; color:#e4e8db;">{{ L.s5a4v }}</span></div>
+          <div style="display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:baseline; padding:12px 0; border-top:1px solid rgba(255,255,255,.16); border-bottom:1px solid rgba(255,255,255,.16);"><span style="font-weight:900; color:var(--gold,#b9cdd2);">{{ L.s5a5k }}</span><span style="font-size:15.5px; color:#e4e8db;">{{ L.s5a5v }}</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <sc-if value="{{ isProducts }}" hint-placeholder-val="{{ true }}">
+  <main style="flex:1;">
+    <section style="position:relative; background:linear-gradient(rgba(43,55,42,.22),rgba(43,55,42,.32)),url('kaimondake.jpg'); background-size:cover; background-position:center 48%; display:flex; flex-direction:column; justify-content:center; padding:{{ innerHeroPad }};">
+      <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:var(--eyebrow,#cfe4e6); text-transform:uppercase;">Products &amp; OEM</div>
+      <h1 style="font-size:{{ innerHeroTitleSize }}; font-weight:900; color:#fbf9f4; margin-top:12px; white-space:nowrap;">{{ L.prodH1 }}</h1>
+    </section>
+    <section style="padding:{{ sectionPadTight }}; max-width:1180px; margin:0 auto;">
+      <div style="max-width:900px; margin:0 auto 56px; text-align:center;">
+        <h2 style="font-size: clamp(23px, 5.6vw,33px); font-weight:900; color:#2b312a; line-height:1.6; white-space:{{ wsPre }};">{{ L.prodH2 }}</h2>
+        <p style="font-size:16.5px; color:#333333; line-height:2.05; margin-top:28px; white-space:{{ wsPre }};">{{ L.prodIntro }}</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="display:grid; grid-template-columns:{{ itemGrid }}; gap:{{ itemGridGap }}; background:#fbf9f4; border:1px solid #e0dccf; border-radius:10px; overflow:hidden;">
+          <div style="background-image:url('pharma-materials.jpg'); background-size:cover; background-position:center; min-height:{{ itemImgH }};"></div>
+          <div style="padding:{{ itemTextPad }};"><div style="font-family:'DM Mono',monospace; font-size:13px; color:var(--brand2,#5e93a1);">01</div><h3 style="font-size:24px; font-weight:700; color:var(--brand,#1d5566); margin-top:8px; white-space:{{ wsPre }};">{{ L.item01t }}</h3><p style="font-size:15.5px; color:#333333; line-height:1.95; margin-top:12px; white-space:{{ wsPre }};">{{ L.item01d }}</p></div>
+        </div>
+        <div style="display:grid; grid-template-columns:{{ itemGrid }}; gap:{{ itemGridGap }}; background:#fbf9f4; border:1px solid #e0dccf; border-radius:10px; overflow:hidden;">
+          <div style="background-image:url('cosmetic-materials.jpg'); background-size:cover; background-position:center; min-height:{{ itemImgH }};"></div>
+          <div style="padding:{{ itemTextPad }};"><div style="font-family:'DM Mono',monospace; font-size:13px; color:var(--brand2,#5e93a1);">02</div><h3 style="font-size:24px; font-weight:700; color:var(--brand,#1d5566); margin-top:8px; white-space:{{ wsPre }};">{{ L.item02t }}</h3><p style="font-size:15.5px; color:#333333; line-height:1.95; margin-top:12px; white-space:{{ wsPre }};">{{ L.item02d }}</p></div>
+        </div>
+        <div style="display:grid; grid-template-columns:{{ itemGrid }}; gap:{{ itemGridGap }}; background:#fbf9f4; border:1px solid #e0dccf; border-radius:10px; overflow:hidden;">
+          <div style="background-image:url('health-food-materials.jpg'); background-size:cover; background-position:center; min-height:{{ itemImgH }};"></div>
+          <div style="padding:{{ itemTextPad }};"><div style="font-family:'DM Mono',monospace; font-size:13px; color:var(--brand2,#5e93a1);">03</div><h3 style="font-size:24px; font-weight:700; color:var(--brand,#1d5566); margin-top:8px; white-space:{{ wsPre }};">{{ L.item03t }}</h3><p style="font-size:15.5px; color:#333333; line-height:1.95; margin-top:12px; white-space:{{ wsPre }};">{{ L.item03d }}</p></div>
+        </div>
+        <div style="display:grid; grid-template-columns:{{ itemGrid }}; gap:{{ itemGridGap }}; background:#fbf9f4; border:1px solid #e0dccf; border-radius:10px; overflow:hidden;">
+          <div style="background-image:url('research-materials.jpg'); background-size:cover; background-position:center; min-height:{{ itemImgH }};"></div>
+          <div style="padding:{{ itemTextPad }};"><div style="font-family:'DM Mono',monospace; font-size:13px; color:var(--brand2,#5e93a1);">04</div><h3 style="font-size:24px; font-weight:700; color:var(--brand,#1d5566); margin-top:8px; white-space:{{ wsPre }};">{{ L.item04t }}</h3><p style="font-size:15.5px; color:#333333; line-height:1.95; margin-top:12px; white-space:{{ wsPre }};">{{ L.item04d }}</p></div>
+        </div>
+        <div style="background:#fbf9f4; border:1px solid #e0dccf; border-radius:10px; padding:36px 40px;">
+          <div style="font-family:'DM Mono',monospace; font-size:13px; color:var(--brand2,#5e93a1);">05</div>
+          <h3 style="font-size:24px; font-weight:700; color:var(--brand,#1d5566); margin-top:8px; white-space:{{ wsPre }};">{{ L.item05t }}</h3>
+          <p style="font-size:15.5px; color:#333333; line-height:1.95; margin-top:12px; white-space:{{ wsPre }};">{{ L.item05d }}</p>
+          <div style="display:flex; flex-direction:column; gap:14px; margin-top:24px;">
+            <div style="display:grid; grid-template-columns:180px 1fr; gap:16px; padding:16px 0; border-top:1px solid #e0dccf;"><span style="font-weight:700; color:var(--brand,#1d5566);">{{ L.oemRow1k }}</span><span style="font-size:15px; color:#333333; line-height:1.9;">{{ L.oemRow1v }}</span></div>
+            <div style="display:grid; grid-template-columns:180px 1fr; gap:16px; padding:16px 0; border-top:1px solid #e0dccf;"><span style="font-weight:700; color:var(--brand,#1d5566);">{{ L.oemRow2k }}</span><span style="font-size:15px; color:#333333; line-height:1.9;">{{ L.oemRow2v }}<span onClick="{{ goStoryPlacenta }}" style="color:var(--brand,#1d5566); text-decoration:underline; cursor:pointer; font-weight:700;">{{ L.oemRow2vLink }}</span>{{ L.oemRow2vAfter }}</span></div>
+            <div style="display:grid; grid-template-columns:180px 1fr; gap:16px; padding:16px 0; border-top:1px solid #e0dccf; border-bottom:1px solid #e0dccf;"><span style="font-weight:700; color:var(--brand,#1d5566);">{{ L.oemRow3k }}</span><span style="font-size:15px; color:#333333; line-height:1.9;">{{ L.oemRow3v }}</span></div>
+          </div>
+          <p style="font-size:14.5px; color:#7a8172; margin-top:18px;">{{ L.oemNote }}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== SAFETY ===================== -->
+  <sc-if value="{{ isSafety }}" hint-placeholder-val="{{ true }}">
+  <main style="flex:1;">
+    <section style="position:relative; background:linear-gradient(rgba(43,55,42,.22),rgba(43,55,42,.32)),url('kaimondake.jpg'); background-size:cover; background-position:center 48%; display:flex; flex-direction:column; justify-content:center; padding:{{ innerHeroPad }};">
+      <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:var(--eyebrow,#cfe4e6); text-transform:uppercase;">Safety</div><h1 style="font-size:{{ innerHeroTitleSize }}; font-weight:900; color:#fbf9f4; margin-top:12px; white-space:nowrap;">{{ L.safetyH1 }}</h1>
+      
+    </section>
+    <section style="padding:{{ sectionPad }}; max-width:1180px; margin:0 auto;">
+      <div style="text-align:center; max-width:760px; margin:0 auto 48px;">
+        <h2 style="font-size: clamp(23px, 5.6vw,33px); font-weight:900; color:#2b312a; line-height:1.6; white-space:{{ wsPre }};">{{ L.safetyH2 }}</h2>
+        <p style="font-size:16.5px; color:#333333; line-height:2; margin-top:18px; white-space:{{ wsPre }};">{{ L.safetyP }}</p>
+      </div>
+      
+    </section>
+    <section style="background:#fbf1e6; padding:{{ sectionPad }}; padding-bottom:28px; padding-top:40px;">
+      <div style="max-width:1180px; margin:0 auto; display:grid; grid-template-columns:{{ story2SplitGrid }}; gap:48px;">
+        <div>
+          <h2 style="font-size: clamp(23px,4.6vw,29px); font-weight: 900; color: #2b312a; line-height: 1.55; margin-top: 6px; text-align: center">{{ L.s2S3H }}</h2>
+          <p style="font-size:16px; color: #333333; line-height: 2.1; margin-top: 24px; white-space: {{ wsPre }}; text-align: center">{{ L.s2S3Body }}</p><div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;">
+            <sc-for list="{{ s2Tags }}" as="tag" hint-placeholder-count="4">
+              
+            </sc-for>
+          </div>
+          
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:28px;">
+            <div style="width:100%; height:130px; border-radius:10px; background-image:url('s2-qc.webp'); background-size:cover; background-position:center;"></div><div style="width:100%; height:130px; border-radius:10px; background-image:url('s2-mfg.webp'); background-size:cover; background-position:center;"></div>
+            
+          </div>
+        </div>
+        <div>
+          <h2 style="font-size: clamp(23px,4.6vw,29px); font-weight: 900; color: #2b312a; line-height: 1.55; margin-top: 12px; text-align: center">{{ L.s2S4H }}</h2>
+          <p style="font-size:16px; color: #333333; line-height: 2.1; margin-top: 24px; white-space: {{ wsPre }}; text-align: center">{{ L.s2S4Body }}</p>
+
+          <div style="position:relative; margin-top:52px;">
+            <div style="position:absolute; top:-15px; left:-3px; background:#1d5566; color:#fff; font-size:13px; font-weight:900; padding:6px 14px; border-radius:8px; transform:rotate(-5deg); z-index:2;">{{ L.s2S4Stamp }}</div>
+            <div style="position:absolute; top:-15px; right:-24px; background:#c98a4e; color:#fff; font-size:13px; font-weight:900; padding:6px 14px; border-radius:8px; transform:rotate(5deg); z-index:2;">{{ L.s2S4Trace }}</div>
+
+            <div style="background:#fff; border-radius:17px; padding:26px clamp(14px,4vw,34px) 18px; display:flex; align-items:center; justify-content:center; gap:clamp(4px,1.5vw,10px); flex-wrap:wrap;">
+              <div style="display:flex; flex-direction:column; align-items:center; gap:9px;">
+                <div style="width:56px; height:56px; flex-shrink:0; border-radius:50%; background:#eef4f2; display:flex; align-items:center; justify-content:center;">
+                  <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#1d5566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 0.5c0 0-3 4.2-3 6.3a3 3 0 0 0 6 0c0-2.1-3-6.3-3-6.3z"></path><path d="M0.5 18.3L4.7 16.07 4.7 14.93 5.46 13.85 6.89 12.97 8.81 12.4 11 12.2 13.19 12.4 15.11 12.97 16.54 13.85 17.3 14.93 17.3 16.07 16.54 17.15 15.11 18.03 13.19 18.6 11 18.8 8.81 18.6 7.33 18.2 3 22"></path></svg>
+                </div>
+                <div style="font-size:14px; font-weight:900; color:#2b312a; white-space:nowrap;">{{ L.s2S4Items.0 }}</div>
+              </div>
+              <div style="color:#b0a996; font-size:29px; font-weight:400; margin-bottom:21px;">→</div>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:9px;">
+                <div style="width:56px; height:56px; flex-shrink:0; border-radius:50%; background:#eef4f2; display:flex; align-items:center; justify-content:center;">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d5566" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9.5" width="10" height="10.5" rx="1"></rect><rect x="4.6" y="11.2" width="2.3" height="1.8" rx="0.9"></rect><rect x="17.1" y="11.2" width="2.3" height="1.8" rx="0.9"></rect><path d="M7 9.5c0 .8 4.5 1.4 5 1.4s5-.6 5-1.4"></path><path d="M8.5 10.4c1 .6 2 .6 3 0s2-.6 3 0"></path><path d="M9.3 6.7c0-1 1-1.1 1-2.1s-1-1-1-2M13.3 6.7c0-1 1-1.1 1-2.1s-1-1-1-2"></path></svg>
+                </div>
+                <div style="font-size:14px; font-weight:900; color:#2b312a; white-space:nowrap;">{{ L.s2S4Items.1 }}</div>
+              </div>
+              <div style="color:#b0a996; font-size:29px; font-weight:400; margin-bottom:21px;">→</div>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:9px;">
+                <div style="width:56px; height:56px; flex-shrink:0; border-radius:50%; background:#eef4f2; display:flex; align-items:center; justify-content:center;">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d5566" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5.5 5.5M7.5 10.5l2 2.2 4.6-4.6"></path></svg>
+                </div>
+                <div style="font-size:14px; font-weight:900; color:#2b312a; white-space:nowrap;">{{ L.s2S4Items.2 }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section style="padding:56px {{ sidePad }} 56px; max-width:1180px; margin:0 auto;">
+      <div style="background:var(--brand,#1d5566); border-radius:12px; padding:44px; color:#f4f1e9;">
+        <div style="font-family:'DM Mono',monospace; font-size:13px; letter-spacing:.18em; color:var(--gold,#b9cdd2); text-transform:uppercase;">Features</div>
+        <h3 style="font-size:23px; font-weight:900; margin-top:10px; white-space:{{ wsPre }};">{{ L.featH }}</h3>
+        <p style="font-size:16px; color:#e4e8db; line-height:2.1; margin-top:16px;">{{ L.featP }}</p>
+      </div>
+    </section>
+    <section style="padding:0 {{ sidePad }} 88px; max-width:1180px; margin:0 auto;">
+      <div style="background:#fbf9f4; border:1px solid #e0dccf; border-radius:12px; padding:44px;">
+        <h3 style="font-size:21px; font-weight:700; color:var(--brand,#1d5566); margin-bottom:8px; white-space:{{ wsPre }};">{{ L.flowH }}</h3>
+        <p style="font-size:16px; color:#5a5f56; margin:0 0 28px;">{{ L.flowNote }}</p>
+        <div style="display:grid; grid-template-columns:{{ stepsGrid }}; gap:10px; align-items:stretch;">
+          <div style="text-align:center;"><div style="font-family:'DM Mono',monospace; color:var(--brand2,#5e93a1); font-size:13px;">STEP 01</div><div style="background:var(--tint,#e9f2f3); border-radius:8px; padding:20px 12px; margin-top:8px; font-weight:700; font-size:15px; color:var(--brand,#1d5566); white-space:{{ wsPre }};">{{ L.step1 }}</div></div>
+          <div style="text-align:center;"><div style="font-family:'DM Mono',monospace; color:var(--brand2,#5e93a1); font-size:13px;">STEP 02</div><div style="background:var(--tint,#e9f2f3); border-radius:8px; padding:20px 12px; margin-top:8px; font-weight:700; font-size:15px; color:var(--brand,#1d5566); white-space:{{ wsPre }};">{{ L.step2 }}</div></div>
+          <div style="text-align:center;"><div style="font-family:'DM Mono',monospace; color:var(--brand2,#5e93a1); font-size:13px;">STEP 03</div><div style="background:var(--tint,#e9f2f3); border-radius:8px; padding:20px 12px; margin-top:8px; font-weight:700; font-size:15px; color:var(--brand,#1d5566); white-space:{{ wsPre }};">{{ L.step3 }}</div></div>
+          <div style="text-align:center;"><div style="font-family:'DM Mono',monospace; color:var(--brand2,#5e93a1); font-size:13px;">STEP 04</div><div style="background:var(--tint,#e9f2f3); border-radius:8px; padding:20px 12px; margin-top:8px; font-weight:700; font-size:15px; color:var(--brand,#1d5566); white-space:{{ wsPre }};">{{ L.step4 }}</div></div>
+          <div style="text-align:center;"><div style="font-family:'DM Mono',monospace; color:var(--brand2,#5e93a1); font-size:13px;">STEP 05</div><div style="background:{{ accent }}; border-radius:8px; padding:20px 12px; margin-top:8px; font-weight:700; font-size:15px; color:#f4f1e9; white-space:{{ wsPre }};">{{ L.step5 }}</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== ROCKET ===================== -->
+  <sc-if value="{{ isRocket }}" hint-placeholder-val="{{ true }}">
+  <main style="flex:1;">
+    <section style="position:relative; height:620px; background:linear-gradient(rgba(43,55,42,.42),rgba(43,55,42,.56)),url('rocket-launch.jpg'); background-size:cover; background-position:center; display:flex; flex-direction:column; justify-content:flex-end; padding:40px;">
+      <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:#cfe4e6; text-transform:uppercase;">Tanegashima Space Center</div>
+      <h1 style="font-size:{{ rocketH1Size }}; font-weight:900; color:#fbf9f4; margin-top:14px; line-height:1.5; white-space:{{ wsPre }};">{{ L.rocketH1 }}</h1>
+    </section>
+    <section class="tanegashima-bg" style="position:relative; background-image:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)),url('rocket-tanegashima.jpeg'); background-size:cover; background-position:center 65%; padding:{{ sectionPad }};">
+      <div style="max-width:1080px; margin:0 auto; text-align:center;">
+        <p style="font-size:17px; color:#333333; line-height:2.05; white-space:{{ wsPre }}; word-break:normal;"><sc-for list="{{ rocketSegments }}" as="seg" hint-placeholder-count="1"><span style="background: {{ seg.bg }}; font-weight: {{ seg.weight }};">{{ seg.text }}</span></sc-for></p>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== DARD STORY ===================== -->
+  <sc-if value="{{ isStory }}" hint-placeholder-val="{{ true }}">
+  <main style="flex:1;">
+    
+    <!-- Thrombin: timeline layout -->
+    <sc-if value="{{ isStoryThrombin }}" hint-placeholder-val="{{ true }}">
+      <section style="position:relative; background:linear-gradient(rgba(43,55,42,.22),rgba(43,55,42,.32)),url('hero-farm.jpg'); background-size:cover; background-position:center; display:flex; flex-direction:column; justify-content:center; padding:{{ innerHeroPad }};">
+        <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:var(--eyebrow,#cfe4e6); text-transform:uppercase;">Dard Story</div>
+        <h1 style="font-size:{{ innerHeroTitleSize }}; font-weight:900; color:#fbf9f4; margin-top:12px; white-space:nowrap;">{{ L.storyThrombinH }}</h1>
+      </section>
+      <section style="padding:48px {{ sidePad }} 80px; max-width:960px; margin:0 auto;">
+        <sc-for list="{{ thrombinTimeline }}" as="node" hint-placeholder-count="5">
+          <div style="display:flex; gap:24px;">
+            <div style="flex-shrink:0; width:64px; display:flex; flex-direction:column; align-items:center;">
+              <div style="font-family:'DM Mono',monospace; font-size:14px; font-weight:700; color:{{ node.color }}; white-space:nowrap;">{{ node.year }}</div>
+              <div style="display:{{ node.lineDisplay }}; width:2px; flex:1; background:#dccfa0; margin-top:8px;"></div>
+            </div>
+            <div style="padding-bottom:32px; flex:1;">
+              <sc-if value="{{ node.quote }}" hint-placeholder-val="{{ false }}">
+                <div style="background:{{ node.quoteBg }}; border-left:4px solid {{ node.color }}; padding:16px 20px; border-radius:0 8px 8px 0; margin-bottom:14px;">
+                  <p style="margin: 0; font-size:18px; font-weight: 700; color: {{ node.color }}; line-height: 1.7">{{ node.quote }}</p>
+                </div>
+              </sc-if>
+              <sc-if value="{{ node.heading }}" hint-placeholder-val="{{ false }}">
+                <h3 style="font-size:19px; font-weight:900; color:#2b312a; margin:0 0 10px; white-space:{{ wsPre }};">{{ node.heading }}</h3>
+              </sc-if>
+              <p style="font-size:15.5px; color:#3a3f36; line-height:2; margin:0; white-space:{{ wsPre }}; word-break:normal;"><sc-for list="{{ node.segments }}" as="seg" hint-placeholder-count="1"><span style="font-weight: {{ seg.weight }}; font-size: {{ seg.size }};">{{ seg.text }}</span></sc-for></p>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <!-- Placenta: animal-tab editorial layout -->
+    <sc-if value="{{ isStoryPlacenta }}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{ placentaAnimals }}" as="animal" hint-placeholder-count="3">
+        <sc-if value="{{ animal.active }}" hint-placeholder-val="{{ false }}">
+          <section style="position:relative; background:linear-gradient(rgba(43,55,42,.22),rgba(43,55,42,.32)),url({{ animal.img }}); background-size:cover; background-position:center; display:flex; flex-direction:column; justify-content:center; padding:{{ innerHeroPad }};">
+            <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:var(--eyebrow,#cfe4e6); text-transform:uppercase;">Dard Story</div>
+            <h1 style="font-size:{{ innerHeroTitleSize }}; font-weight:900; color:#fbf9f4; margin-top:12px; white-space:nowrap;">{{ L.storyPlacentaH }}</h1>
+          </section>
+        </sc-if>
+      </sc-for>
+      <section style="padding:28px {{ sidePad }} 0; max-width:820px; margin:0 auto;">
+        <div style="position:relative; display:flex; gap:8px; background:#fbf9f4; border-radius:999px; padding:6px; width:max-content; margin:0 auto;">
+          <div style="position:absolute; top:6px; left:{{ placentaTabSliderLeft }}; width:110px; height:52px; background:#fff; border-radius:999px; box-shadow:0 1px 3px rgba(0,0,0,.08); transition:left .35s cubic-bezier(.4,0,.2,1);"></div>
+          <sc-for list="{{ placentaAnimals }}" as="animal" hint-placeholder-count="3">
+            <div onClick="{{ animal.onClick }}" style="position:relative; z-index:1; cursor:pointer; width:110px; text-align:center; padding:9px 0; border-radius:999px;">
+              <div style="font-family:'DM Mono',monospace; font-size:10.5px; color:{{ animal.accent }}; letter-spacing:.15em;">{{ animal.captionEn }}</div>
+              <div style="font-weight:{{ animal.tabWeight }}; font-size:15px; color:{{ animal.accent }}; margin-top:1px;">{{ animal.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <sc-for list="{{ placentaAnimals }}" as="animal" hint-placeholder-count="3">
+        <sc-if value="{{ animal.active }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:820px; margin:0 auto; padding:36px {{ sidePad }} 0;">
+            <p style="font-size:16px; color:#2b312a; line-height:2.1; margin:0; white-space:{{ wsPre }}; width:min(820px, 92vw); max-width:none;"><span style="float:left; font-size:57px; font-weight:900; line-height:.8; color:{{ animal.accent }}; padding-right:10px; font-family:'DM Mono',monospace;">{{ animal.dropCap }}</span><sc-for list="{{ animal.leadSegments }}" as="seg" hint-placeholder-count="1"><span style="font-weight: {{ seg.weight }}">{{ seg.text }}</span></sc-for></p>
+          </div>
+          <div style="background:{{ animal.tint }}; margin-top:32px; padding:36px 0;">
+            <div style="max-width:820px; margin:0 auto; padding:0 {{ sidePad }}; display:grid; grid-template-columns:{{ placentaBandGrid }}; gap:30px; align-items:center;">
+              <p style="font-size:16px; color:#2b312a; line-height:2.1; margin:0; white-space:{{ wsPre }};"><sc-for list="{{ animal.bandSegments }}" as="seg" hint-placeholder-count="1"><span style="font-weight: {{ seg.weight }}">{{ seg.text }}</span></sc-for></p>
+              <div style="width:{{ placentaBandImgSize }}; height:220px; border-radius:10px; background-image:url({{ animal.bandImg }}); background-size:cover; background-position:center;"></div>
+            </div>
+          </div>
+          <sc-if value="{{ animal.extra }}" hint-placeholder-val="{{ false }}">
+            <div style="max-width:820px; margin:0 auto; padding:36px {{ sidePad }} 60px;">
+              <p style="font-size:16px; color:#2b312a; line-height:2.1; margin:0; white-space:{{ wsPre }};"><sc-for list="{{ animal.extraSegments }}" as="seg" hint-placeholder-count="1"><span style="font-weight: {{ seg.weight }}">{{ seg.text }}</span></sc-for></p>
+            </div>
+          </sc-if>
+        </sc-if>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{ isStoryThrombin }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; padding:0 {{ sidePad }} 60px;">
+        <span onClick="{{ goStory2 }}" style="cursor:pointer; display:inline-block; padding:14px 32px; background:var(--brand,#1d5566); color:#fbf9f4; border-radius:{{ br }}; font-weight:700; font-size:16px; transition:transform 0.2s ease;" style-hover="transform:scale(1.04);">{{ L.whatIsDardQ }}</span>
+        <span onClick="{{ goStoryPlacenta }}" style="cursor:pointer; display:inline-block; padding:14px 32px; background:var(--brand,#1d5566); color:#fbf9f4; border-radius:{{ br }}; font-weight:700; font-size:16px; transition:transform 0.2s ease;" style-hover="transform:scale(1.04);">{{ L.storyPlacenta }}</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isStoryPlacenta }}" hint-placeholder-val="{{ false }}">
+      <section style="padding:32px {{ sidePad }} 0; max-width:820px; margin:0 auto;">
+        <div style="position:relative; display:flex; gap:8px; background:#fbf9f4; border-radius:999px; padding:6px; width:max-content; margin:0 auto;">
+          <div style="position:absolute; top:6px; left:{{ placentaTabSliderLeft }}; width:110px; height:52px; background:#fff; border-radius:999px; box-shadow:0 1px 3px rgba(0,0,0,.08); transition:left .35s cubic-bezier(.4,0,.2,1);"></div>
+          <sc-for list="{{ placentaAnimals }}" as="animal" hint-placeholder-count="3">
+            <div onClick="{{ animal.onClickScrollTop }}" style="position:relative; z-index:1; cursor:pointer; width:110px; text-align:center; padding:9px 0; border-radius:999px;">
+              <div style="font-family:'DM Mono',monospace; font-size:10.5px; color:{{ animal.accent }}; letter-spacing:.15em;">{{ animal.captionEn }}</div>
+              <div style="font-weight:{{ animal.tabWeight }}; font-size:15px; color:{{ animal.accent }}; margin-top:1px;">{{ animal.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; padding:32px {{ sidePad }} 60px;">
+        <span onClick="{{ goStory2 }}" style="cursor:pointer; display:inline-block; padding:14px 32px; background:var(--brand,#1d5566); color:#fbf9f4; border-radius:{{ br }}; font-weight:700; font-size:16px; transition:transform 0.2s ease;" style-hover="transform:scale(1.04);">{{ L.whatIsDardQ }}</span>
+        <span onClick="{{ goStoryThrombin }}" style="cursor:pointer; display:inline-block; padding:14px 32px; background:var(--brand,#1d5566); color:#fbf9f4; border-radius:{{ br }}; font-weight:700; font-size:16px; transition:transform 0.2s ease;" style-hover="transform:scale(1.04);">{{ L.storyThrombin }}</span>
+      </div>
+    </sc-if>
+  </main>
+  </sc-if>
+
+  <!-- ===================== DARD STORY 2 ===================== -->
+  <sc-if value="{{ isStory2 }}" hint-placeholder-val="{{ false }}">
+  <main style="flex:1;">
+    <section style="position:relative; height:620px; overflow:hidden;">
+      <video ref="{{ heroVideoRef }}" src="story2-hero-horses.mp4" autoplay="" muted="" loop="" playsinline="" disablepictureinpicture="" controlslist="nodownload noplaybackrate nofullscreen" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(1.15) contrast(1.02) saturate(1.05); animation:heroVideoZoom 22s ease-in-out infinite alternate;"></video>
+      <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(43,55,42,.05) 0%, rgba(43,55,42,.1) 40%, rgba(30,38,29,.62) 100%); pointer-events:none;"></div>
+      <div style="position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:40px; pointer-events:none;">
+        <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:#cfe4e6; text-transform:uppercase;">Dard Story</div>
+        <h1 style="font-size:{{ rocketH1Size }}; font-weight:900; color:#fbf9f4; margin-top:14px; line-height:1.5; white-space:{{ wsPre }}; text-shadow:0 2px 6px rgba(0,0,0,.4);">{{ L.s2HeroH1 }}</h1>
+        
+      </div>
+    </section>
+
+    <div style="position:relative; transform:translateZ(0);">
+    <div style="position:fixed; inset:0; z-index:0; background-image:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),url('story2-bg-farm.jpg'); background-size:cover; background-position:center; pointer-events:none;"></div>
+    <section style="position:relative; z-index:1; padding:{{ sectionPad }};">
+      <div style="position:relative; z-index:2; max-width:820px; margin:0 auto;">
+      <h2 style="font-size: clamp(14px,4.9vw,31px); font-weight: 900; color: #2b312a; line-height: 1.55; margin-top: 0; text-align: center; white-space:pre;">{{ L.s2S1H }}</h2>
+      <p style="margin-top: 26px; font-size:clamp(12px,3.85vw,20px); font-weight: 900; color: #2b312a; line-height: 1.9; white-space: pre; text-align: center"><span style="background:linear-gradient(180deg, transparent 62%, #f6d9b8 62%);">{{ L.s2S1Quote }}</span></p>
+      <p style="font-size:clamp(9px,2.9vw,16.5px); color: #333333; line-height: 2.1; margin-top: 22px; white-space: pre; text-align: center">{{ L.s2S1Body }}</p>
+      <div style="width:100%; height:320px; margin-top:32px; border-radius:10px; background-image:url('s2-factory.png'); background-size:cover; background-position:center;"></div>
+      </div>
+    </section>
+
+    <section style="position:relative; z-index:1; padding:0 {{ sidePad }} 60px;">
+      <div style="max-width:820px; margin:0 auto;">
+      <p style="font-size:clamp(9px,3.1vw,16.5px); color: #333333; line-height: 2.1; white-space: pre; text-align: center">{{ L.s2S2Body }}</p>
+      <p style="margin-top: 26px; font-size:clamp(11px,3.6vw,20px); font-weight: 900; color: #2b312a; line-height: 1.9; white-space: pre; text-align: center"><span style="background:linear-gradient(180deg, transparent 62%, #f6d9b8 62%);">{{ L.s2S2Quote }}</span></p>
+      </div>
+    </section>
+
+    <section style="position:relative; z-index:1; padding:{{ sectionPad }};">
+      <div style="max-width:960px; margin:0 auto; border-radius:20px; padding:56px 40px 44px; background:linear-gradient(160deg,#fbeee6 0%,#f5dccb 60%,#eeccb4 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.6);">
+      <div style="text-align:center; max-width:700px; margin:0 auto;">
+        <h2 style="font-size: clamp(11px,4.2vw,31px); font-weight:900; color:#2b312a; line-height:1.55; margin-top:12px; white-space:pre;">{{ L.s2S5H }}</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; margin-top:36px;">
+        <div style="border:1px solid #e0dccf; border-radius:10px; overflow:hidden; background:#fff;">
+          <div style="height:180px; background-image:url('placenta-piglets.jpg'); background-size:cover; background-position:center;"></div>
+          <div style="padding:20px; border-top:3px solid #c98a4e;">
+            <h3 style="font-size:17px; font-weight: 900; color: #2b312a; text-align: center; white-space:{{ wsPre }};">{{ L.s2Pig.t }}</h3>
+            <p style="font-size:15px; color: #5a5f56; line-height: 1.8; margin-top: 8px; text-align: center; white-space:{{ wsPre }};">{{ L.s2Pig.b }}</p>
+          </div>
+        </div>
+        <div style="border:1px solid #e0dccf; border-radius:10px; overflow:hidden; background:#fff;">
+          <div style="height:180px; background-image:url('placenta-cow.jpg'); background-size:cover; background-position:center;"></div>
+          <div style="padding:20px; border-top:3px solid #5e93a1;">
+            <h3 style="font-size:17px; font-weight: 900; color: #2b312a; text-align: center; white-space:{{ wsPre }};">{{ L.s2Cow.t }}</h3>
+            <p style="font-size:15px; color: #5a5f56; line-height: 1.8; margin-top: 8px; text-align: center; white-space:{{ wsPre }};">{{ L.s2Cow.b }}</p>
+          </div>
+        </div>
+        <div style="border:1px solid #e0dccf; border-radius:10px; overflow:hidden; background:#fff;">
+          <div style="height:180px; background-image:url('placenta-horse.jpg'); background-size:cover; background-position:center;"></div>
+          <div style="padding:20px; border-top:3px solid #4a7c4e;">
+            <h3 style="font-size:17px; font-weight: 900; color: #2b312a; text-align: center; white-space:{{ wsPre }};">{{ L.s2Horse.t }}</h3>
+            <p style="font-size:15px; color: #5a5f56; line-height: 1.8; margin-top: 8px; text-align: center; white-space:{{ wsPre }};">{{ L.s2Horse.b }}</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section style="position:relative; z-index:1; padding:{{ sectionPad }};">
+      <div style="max-width: 760px; margin: 0 auto; text-align: center; font-weight: 700; color: #1a1a1a;">
+        <div style="font-size:clamp(9px,2.85vw,23px); white-space:pre; line-height:1.8;">私たちが届けたいのは、原料だけではありません。</div>
+        <div style="font-size:clamp(12px,4.1vw,31px); font-weight: 900; margin: 20px 0px; white-space:pre;">尊い命を、最後まで活かすという考え方です。</div>
+        <div style="font-size:clamp(9px,2.85vw,23px); white-space:pre; line-height:1.8; margin-top:20px;">いただいた命を、医薬品や化粧品、健康食品へ。</div>
+        <div style="font-size:clamp(12px,4.1vw,31px); font-weight: 900; white-space:pre; line-height:1.8; margin-top:1em;">安全を第一に。品質を第一に。</div>
+        <div style="font-size:clamp(12px,4.1vw,31px); font-weight: 900; white-space:pre; line-height:1.8;">そして、未来へつなぐために。</div>
+        <div style="font-size:clamp(9px,2.85vw,23px); white-space:pre; line-height:1.8; margin-top:20px;">ダードはこれからも、未利用副生物に新たな価値を生み出し続けます。</div>
+      </div>
+      <img src="dard-logo.gif" alt="DARD symbol mark" style="display:block; margin:32px auto 0; height:64px; width:auto;">
+      <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:32px;">
+        <span onClick="{{ goStoryThrombin }}" style="cursor:pointer; display:inline-block; padding:14px 32px; background:var(--brand,#1d5566); color:#fbf9f4; border-radius:{{ br }}; font-weight:700; font-size:16px; transition:transform 0.2s ease;" style-hover="transform:scale(1.04);">{{ L.storyThrombin }}</span>
+        <span onClick="{{ goStoryPlacenta }}" style="cursor:pointer; display:inline-block; padding:14px 32px; background:var(--brand,#1d5566); color:#fbf9f4; border-radius:{{ br }}; font-weight:700; font-size:16px; transition:transform 0.2s ease;" style-hover="transform:scale(1.04);">{{ L.storyPlacenta }}</span>
+      </div>
+    </section>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- ===================== COMPANY ===================== -->
+  <sc-if value="{{ isCompany }}" hint-placeholder-val="{{ true }}">
+  <main style="flex:1;">
+    <section style="position:relative; background:linear-gradient(rgba(43,55,42,.22),rgba(43,55,42,.32)),url('kaimondake.jpg'); background-size:cover; background-position:center 48%; display:flex; flex-direction:column; justify-content:center; padding:{{ innerHeroPad }};">
+      <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:var(--eyebrow,#cfe4e6); text-transform:uppercase;">Company</div>
+      <h1 style="font-size:{{ innerHeroTitleSize }}; font-weight:900; color:#fbf9f4; margin-top:12px; white-space:nowrap;">{{ L.companyH1 }}</h1>
+    </section>
+    <section style="padding:{{ sectionPad }}; max-width:1180px; margin:0 auto;">
+      <div style="border-top:2px solid var(--brand,#1d5566);">
+        <sc-for list="{{ profile }}" as="row" hint-placeholder-count="11">
+          <div style="display:grid; grid-template-columns:{{ companyGrid }}; gap:20px; padding:22px 8px; border-bottom:1px solid #e0dccf;"><div style="font-weight:700; color:var(--brand,#1d5566);">{{ row.k }}</div><div style="color:#333333; line-height:1.95; white-space:{{ wsPre }}; word-break:normal;">{{ row.v }}</div></div>
+        </sc-for>
+      </div>
+      
+      <div style="margin-top:48px;">
+        
+        
+        <div style="display:flex; flex-direction:column; gap:20px; margin-top:24px;">
+          
+          
+          
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== CONTACT ===================== -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ true }}">
+  <main style="flex:1;">
+    <section style="position:relative; background:linear-gradient(rgba(43,55,42,.22),rgba(43,55,42,.32)),url('kaimondake.jpg'); background-size:cover; background-position:center 48%; display:flex; flex-direction:column; justify-content:center; padding:{{ innerHeroPad }};">
+      <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:.22em; color:var(--eyebrow,#cfe4e6); text-transform:uppercase;">Contact</div>
+      <h1 style="font-size:{{ innerHeroTitleSize }}; font-weight:900; color:#fbf9f4; margin-top:12px; white-space:nowrap;">{{ L.contactH1 }}</h1>
+    </section>
+    <section style="padding:{{ contactPad }}; max-width:1080px; margin:0 auto; display:grid; grid-template-columns:{{ contactGrid }}; gap:56px;">
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fbf9f4; border:1px solid #e0dccf; border-radius:12px; padding:56px; text-align:center;">
+          <div style="width:60px; height:60px; margin:0 auto; border-radius:50%; background:{{ accent }}; color:#f4f1e9; display:flex; align-items:center; justify-content:center; font-size:29px;">✓</div>
+          <h2 style="font-size:25px; font-weight:900; color:var(--brand,#1d5566); margin-top:20px; white-space:{{ wsPre }};">{{ L.sentH }}</h2>
+          <p style="font-size:15.5px; color:#333333; line-height:1.9; margin-top:12px; white-space:{{ wsPre }};">{{ L.sentP }}</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submit }}" style="display:flex; flex-direction:column; gap:20px;">
+          <div><label style="font-size:14px; font-weight:700; color:var(--brand,#1d5566);">{{ L.lblCompany }}</label><input type="text" required="" placeholder="{{ L.phCompany }}" style="width:100%; margin-top:8px; padding:13px 16px; border:1px solid #d6d1c2; border-radius:8px; background:#fbf9f4; font-size:16px; color:#2b312a;"></div>
+          <div><label style="font-size:14px; font-weight:700; color:var(--brand,#1d5566);">{{ L.lblName }}</label><input type="text" required="" placeholder="{{ L.phName }}" style="width:100%; margin-top:8px; padding:13px 16px; border:1px solid #d6d1c2; border-radius:8px; background:#fbf9f4; font-size:16px; color:#2b312a;"></div>
+          <div><label style="font-size:14px; font-weight:700; color:var(--brand,#1d5566);">{{ L.lblEmail }}</label><input type="email" required="" placeholder="{{ L.phEmail }}" style="width:100%; margin-top:8px; padding:13px 16px; border:1px solid #d6d1c2; border-radius:8px; background:#fbf9f4; font-size:16px; color:#2b312a;"></div>
+          <div><label style="font-size:14px; font-weight:700; color:var(--brand,#1d5566);">{{ L.lblMsg }}</label><textarea rows="5" required="" placeholder="{{ L.phMsg }}" style="width:100%; margin-top:8px; padding:13px 16px; border:1px solid #d6d1c2; border-radius:8px; background:#fbf9f4; font-size:16px; color:#2b312a; resize:vertical;"></textarea></div>
+          <div>
+            <label style="font-size:14px; font-weight:700; color:var(--brand,#1d5566);">{{ L.lblPrivacy }}</label>
+            <div style="margin-top:8px; height:160px; overflow-y:auto; padding:16px 18px; border:1px solid #d6d1c2; border-radius:8px; background:#fbf9f4; font-size:13.5px; line-height:1.9; color:#333333; white-space:{{ wsPre }};">{{ L.privacyNotice }}</div>
+          </div>
+          <button type="submit" style="cursor:pointer; background:{{ accent }}; color:#f4f1e9; border:none; padding:15px; border-radius:{{ br }}; font-weight:700; font-size:16px; font-family:inherit;">{{ L.btnSend }}</button>
+        </form>
+      </sc-if>
+      <aside style="background:#fbf9f4; border:1px solid #e0dccf; border-radius:12px; padding:32px; height:max-content;">
+        <div style="font-weight:700; color:var(--brand,#1d5566); font-size:18px;">{{ L.asideH }}</div>
+        <div style="font-family:'DM Mono',monospace; font-size:27px; font-weight:500; color:#2b312a; margin-top:14px;">03-6413-6813</div>
+        <p style="font-size:14px; color:#333333; margin-top:6px;">{{ L.asideHours }}</p>
+        <div style="font-family:'DM Mono',monospace; font-size:16px; font-weight:500; color:#2b312a; margin-top:10px;">FAX 03-5777-6247</div>
+        <div style="height:1px; background:#e0dccf; margin:24px 0;"></div>
+        <p style="font-size:14.5px; color:#333333; line-height:1.9; white-space:{{ wsPre }};">{{ L.asideAddr }}</p>
+      </aside>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== FOOTER ===================== -->
+  
+  <footer style="background:#2b312a; color:#e4e8db; padding:56px 60px;">
+    <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:{{ footerDir }}; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px;">
+      <div>
+        <div style="font-weight: 900; font-size:23px; letter-spacing: .08em; color: #E6E7E9">{{ L.footName }}</div>
+        <p style="font-size:14px; color:#9ba38f; margin-top:14px; line-height:1.85; white-space:{{ wsPre }};">{{ L.footAddr }}</p>
+      </div>
+      <div style="display:flex; gap:48px;">
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14.5px; color:#c3cbb7;">
+          <span onClick="{{ goConcept }}" style="cursor:pointer;">{{ L.fConcept }}</span>
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <span style="font-weight:700; color:#e4e8db;">{{ L.navStory }}</span>
+            <div style="display:flex; flex-direction:column; margin-top:6px; padding-left:14px; border-left:1.5px solid #4a5145; gap:9px;">
+              <span onClick="{{ goStory2 }}" style="cursor:pointer; font-size:13.5px;">{{ L.whatIsDard }}</span>
+              <span onClick="{{ goStoryThrombin }}" style="cursor:pointer; font-size:13.5px;">{{ L.storyThrombin }}</span>
+              <span onClick="{{ goStoryPlacenta }}" style="cursor:pointer; font-size:13.5px;">{{ L.storyPlacenta }}</span>
+            </div>
+          </div>
+          <span onClick="{{ goProducts }}" style="cursor:pointer;">{{ L.fProducts }}</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14.5px; color:#c3cbb7;">
+          <span onClick="{{ goSafety }}" style="cursor:pointer;">{{ L.fSafety }}</span>
+          <span onClick="{{ goRocket }}" style="cursor:pointer;">{{ L.fRocket }}</span>
+          <span onClick="{{ goCompany }}" style="cursor:pointer;">{{ L.fCompany }}</span>
+          <span onClick="{{ goContact }}" style="cursor:pointer;">{{ L.fContact }}</span>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1280px; margin:36px auto 0; padding-top:24px; border-top:1px solid #3f463c; font-size:13px; color:#7d856f;">copyright © 2000 DARD all rights reserved.</div>
+  </footer>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1d5566&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#1d5566&quot;,&quot;#23425f&quot;,&quot;#2e3d6e&quot;,&quot;#3f5c43&quot;],&quot;section&quot;:&quot;配色&quot;},&quot;pill&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;ボタン形状&quot;}}">
+class Component extends DCLogic {
+  state = { page: 'home', sent: false, lang: 'ja', newsIdx: 0, isMobile: false, mobileNavOpen: false, storyAnimal: 'pig', rocketLaunching: false, rocketProgress: 0, scale: 1 };
+
+  scrollTop0() {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+
+  scrollTopSmooth() {
+    const opts = { top: 0, behavior: 'smooth' };
+    window.scrollTo(opts);
+    if (document.documentElement.scrollTo) document.documentElement.scrollTo(opts); else document.documentElement.scrollTop = 0;
+    if (document.body.scrollTo) document.body.scrollTo(opts); else document.body.scrollTop = 0;
+  }
+
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this._onResize = () => {
+      const isMobile = window.innerWidth <= 1180;
+      const scale = 1;
+      if (isMobile === this.state.isMobile && scale === this.state.scale) return;
+      this.setState({ isMobile, scale });
+    };
+    this._onResize();
+    window.addEventListener('resize', this._onResize);
+    this._onPop = () => this.applyHash(false);
+    window.addEventListener('popstate', this._onPop);
+    this.applyHash(true);
+  }
+
+  componentWillUnmount() {
+    if (typeof window !== 'undefined' && this._onResize) window.removeEventListener('resize', this._onResize);
+    if (typeof window !== 'undefined' && this._onPop) window.removeEventListener('popstate', this._onPop);
+  }
+
+  hashFor(page, newsIdx) {
+    return page === 'newsDetail' ? ('news-' + newsIdx) : page;
+  }
+
+  pushHash(page, newsIdx) {
+    if (typeof window === 'undefined') return;
+    const h = '#' + this.hashFor(page, newsIdx);
+    if (window.location.hash !== h) window.history.pushState(null, '', h);
+  }
+
+  applyHash(initial) {
+    if (typeof window === 'undefined') return;
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw || raw === 'home') { this.setState({ page: 'home', mobileNavOpen: false }); }
+    else if (raw.indexOf('news-') === 0) { this.setState({ page: 'newsDetail', newsIdx: parseInt(raw.slice(5), 10) || 0, mobileNavOpen: false }); }
+    else if (['concept','products','safety','rocket','company','contact','story2'].indexOf(raw) !== -1) { this.setState({ page: raw, mobileNavOpen: false }); }
+    else if (raw === 'story-thrombin') { this.setState({ page: 'story', storyMaterial: 'thrombin', mobileNavOpen: false }); }
+    else if (raw === 'story-placenta') { this.setState({ page: 'story', storyMaterial: 'placenta', mobileNavOpen: false }); }
+    if (!initial) this.scrollTop0();
+  }
+
+  toggleMobileNav() {
+    this.setState(s => ({ mobileNavOpen: !s.mobileNavOpen }));
+  }
+
+  setPlacentaAnimal(key) {
+    this.setState({ storyAnimal: key });
+  }
+
+  splitEmphasis(text, phrases) {
+    if (!phrases || !phrases.length) return [{ text, bold: false, weight: 400 }];
+    let parts = [{ text, bold: false, weight: 400 }];
+    phrases.forEach(p => {
+      const next = [];
+      parts.forEach(seg => {
+        if (seg.bold) { next.push(seg); return; }
+        const pieces = seg.text.split(p);
+        pieces.forEach((piece, i) => {
+          if (piece) next.push({ text: piece, bold: false, weight: 400 });
+          if (i < pieces.length - 1) next.push({ text: p, bold: true, weight: 900 });
+        });
+      });
+      parts = next;
+    });
+    return parts;
+  }
+
+  storyData() {
+    const ja = this.state.lang !== 'en';
+    const thrombinTimeline = ja ? [
+      { year: '平成2〜4年', color: '#1d5566', quote: '「産業廃棄物だった牛血液を、医薬品原料へ。」', body: '現ダード代表・鎌田に一本の相談が寄せられました。\n 「と畜場の汚水処理で最も負担となっている牛血液を有効利用できないだろうか。」\n 当時、牛血液は処理に多大なコストを要する産業廃棄物であり、扱いが課題となっていました。\n\nこの相談をきっかけに、牛血液を活用するための研究・開発が本格的に始まりました。\n試行錯誤を重ねた結果、平成4年には牛血液由来トロンビンの製造体制を確立し、\n未利用副生物の有効利用が現実のものとなりました。', emph: ['「と畜場の汚水処理で最も負担となっている牛血液を有効利用できないだろうか。」', '平成4年には牛血液由来トロンビンの製造体制を確立'] },
+      { year: '平成13年10月', color: '#c0392b', quote: '「BSEによる突然の製造停止」', body: 'その歩みは、世界中に大きな衝撃を与えたBSE（牛海綿状脳症）の発生によって大きな転機を迎えます。\nBSEへの対応として発出された厚生労働省通知（医薬発第1069号）により、牛に関わる業界全体で大きな影響を受け、当社のトロンビン製造も停止を余儀なくされました。\n\nしかし、牛肉の生産は厳正な管理下で続けられていたため、と畜場では再び大量の牛血液が廃棄される状況に戻ってしまいました。', emph: ['BSE（牛海綿状脳症）の発生', 'トロンビン製造も停止', '再び', '大量の牛血液が廃棄される状況に戻ってしまいました'] },
+      { year: '平成13年12月', color: '#1d5566', quote: '「行政とともに、安全を証明する挑戦」', body: '「本当に牛血液はもう有効利用できないのか。」と寄せられた問いに対し、当社は諦めませんでした。\n厚生労働省医薬食品局へ何度も足を運び、安全性や管理方法について繰り返し協議を重ねました。\n\nその後、国立医薬品食品衛生研究所で審査が行われ、安全性と品質管理体制が認められたことで、再びトロンビンの製造が可能となりました。', emph: ['安全性と品質管理体制が認められたことで、再びトロンビンの製造が可能となりました。'] },
+      { year: '現在', color: '#1d5566', quote: '「今日まで受け継がれる品質管理」', body: 'この経験は、現在のダードの品質管理体制の原点です。私たちは今日まで、行政機関から直接指導を受けながら構築した厳格な管理体制のもと、安全で信頼性の高い動物由来原料を製造し続けています。', emph: ['行政機関から直接指導を受けながら構築した厳格な管理体制のもと、安全で信頼性の高い動物由来原料を製造し続けています。'], last: true },
+    ] : [
+      { year: '1990', color: '#1d5566', quote: '"From industrial waste to a pharmaceutical raw material."', body: 'A single inquiry reached our founder, Kamata: "Could we find a use for cattle blood, the biggest burden in slaughterhouse wastewater treatment?" At the time, cattle blood was industrial waste that cost a great deal to dispose of.' },
+      { year: '1991–92', color: '#1d5566', body: 'This inquiry sparked research and development, beginning in earnest in 1991, into using cattle blood as a pharmaceutical raw material. After much trial and error, by 1992 we had established a manufacturing system for thrombin derived from cattle blood, turning an unused byproduct into a real resource.' },
+      { year: '2001', color: '#c0392b', quote: '"A sudden halt over BSE"', body: 'But the business, having found its footing, faced a major turning point. A 2001 Ministry of Health, Labour and Welfare notice issued in response to BSE (Notice No. 1069) changed the landscape for cattle-derived materials overnight. Our thrombin production was forced to stop, and slaughterhouses once again found themselves disposing of large volumes of cattle blood as industrial waste.' },
+      { year: 'After that', color: '#1d5566', quote: '"Working with regulators to prove safety"', body: 'Faced with the question, "Is cattle blood really unusable now?", we did not give up. We visited the Ministry\'s Pharmaceutical and Food Safety Bureau repeatedly, discussing safety and control methods again and again. Review by the National Institute of Health Sciences and other relevant bodies followed, and once our safety and quality control systems were recognized, thrombin production became possible again.' },
+      { year: 'Today', color: '#1d5566', quote: '"Quality control carried forward to this day"', body: 'This experience is the origin of Dard\'s quality control system today. Built under direct guidance from regulatory authorities, our rigorous control system continues to let us manufacture safe, reliable cattle-derived materials to this day.', last: true },
+    ];
+    const placentaAnimals = ja ? [
+      { key: 'pig', label: '豚', dropCap: '豚', accent: '#c98a4e', tint: '#fbf1e6', img: 'placenta-piglets.jpg', bandImg: 'placenta-piglets.jpg',
+        lead: 'は年間約2.3回出産し、一度に10頭前後の子豚を産みます。\n牛や馬よりも胎盤を安定して確保できる一方、現在も多くは利用されず廃棄されています。\n平成13年、「鹿児島県の畜産副生物を有効利用できないか」と相談を受けたことが、ダードのプラセンタ開発の始まりでした。', leadEmph: ['「鹿児島県の畜産副生物を有効利用できないか」'],
+        bandBody: '当社は厚生労働省と協議を重ね、採取方法から製造、品質管理に至るまで一つひとつ管理体制を構築。\n平成16年、豚プラセンタ原料として製品化に成功しました。現在では鹿児島県だけでなく、全国47都道府県の養豚農場と連携し、これまで利用されることのなかった胎盤の有効利用に取り組んでいます。', bandEmph: ['厚生労働省と協議を重ね', '管理体制を構築', '胎盤の有効利用'], extra: null },
+      { key: 'cow', label: '牛', dropCap: '牛', accent: '#5e93a1', tint: '#eef4f2', img: 'placenta-cow.jpg', bandImg: 'placenta-cow.jpg',
+        lead: 'はかつてプラセンタ原料の中心でした。\n埋没療法の始祖であり、プラセンタの質は馬に勝るとも劣らないと言われています。\nしかしBSE問題の影響により牛プラセンタは使用できなくなり、市場は豚プラセンタへと移行していきました。', leadEmph: ['プラセンタの質は馬に勝るとも劣らない'],
+        bandBody: '2013年、日本はOIE（現WOAH：国際獣疫事務局）よりBSE清浄国に認定されましたが、それでも牛胎盤の利用は禁止されたままでした。\n\n全国で廃棄される牛胎盤を有効利用したいという思いから、当社は厚生労働省へ何度も足を運び、時には意見・助言を求められながら、安全性や管理方法について提案・協議を重ねました。', bandEmph: ['全国で廃棄される牛胎盤を有効利用したい'],
+        extra: '平成30年（2018年）2月28日、「生物由来原料基準」の改正により牛胎盤の使用が認められ、「医薬部外品原料規格2006」にも原料として「ウシ」が追加されました。\n現在、ダードでは北海道の牛農家から採取した胎盤を自社で一貫管理し、安全性を第一に牛プラセンタ原料を製造しています。', extraEmph: ['牛胎盤の使用が認められ', '北海道の牛農家から採取した胎盤を自社で一貫管理'] },
+      { key: 'horse', label: '馬', dropCap: '馬', accent: '#4a7c4e', tint: '#eef3ea', img: 'placenta-horse.jpg', bandImg: 'placenta-horse.jpg',
+        lead: 'は体温が高く奇蹄目であることなどから病気知らずであり、馬プラセンタのアミノ酸含有量は豚プラセンタの300倍と言われるほどの栄養価を誇ります。\nその中でも、当社が製造する馬プラセンタは、北海道帯広市で開催される世界唯一の「ばんえい競馬」で活躍する重種馬の胎盤を主に使用しています。', leadEmph: ['馬プラセンタのアミノ酸含有量は豚プラセンタの300倍', '「ばんえい競馬」'],
+        bandBody: '重種馬は体重1トンを超えることもある大型馬で、一般的なサラブレッドのおよそ2倍の体格を持ちます。\nその力強い生命力を支える肉厚な胎盤は、馬プラセンタ原料としても高い価値があります。\n\n毎年3月に開催される「ばんえい競馬」の大一番「ばんえい記念」では、重量1トンを引いて駆け抜ける大迫力のレースを見ることができます。', bandEmph: ['体重1トンを超える', 'サラブレッドのおよそ2倍', '「ばんえい記念」', '重量1トンを引いて駆け抜ける大迫力のレース'], extra: '北海道十勝には同じく当社の工場があり、原料の採取から製造・品質確認までを一貫して行うことで、鮮度と品質を維持した特別な馬プラセンタをお届けしています。', extraEmph: ['鮮度と品質を維持した特別な馬プラセンタ'] },
+    ] : [
+      { key: 'pig', label: 'Pig', dropCap: 'P', accent: '#c98a4e', tint: '#fbf1e6', img: 'placenta-piglets.jpg', bandImg: 'placenta-piglets.jpg',
+        lead: 'igs give birth around 2.3 times a year, delivering roughly ten piglets at a time. Placentas were therefore reliably available, yet most went unused and were discarded. A 2001 inquiry — "Could Kagoshima\'s livestock byproducts be put to use?" — marked the start of Dard\'s porcine placenta development.',
+        bandBody: 'We worked closely with the Ministry of Health, Labour and Welfare to build a control system covering everything from collection to manufacturing and quality control. In 2004 we succeeded in commercializing porcine placenta as a raw material, and today we work with pig farms across all 47 prefectures of Japan.', extra: null },
+      { key: 'cow', label: 'Cattle', dropCap: 'C', accent: '#5e93a1', tint: '#eef4f2', img: 'placenta-cow.jpg', bandImg: 'placenta-cow.jpg',
+        lead: 'attle placenta was once the mainstay of placenta materials. But the BSE crisis made it unusable, and the market shifted to porcine placenta.',
+        bandBody: 'In 2013 Japan was certified BSE-negligible-risk by the OIE (now WOAH), yet the use of cattle placenta remained banned. Wanting to put to use the cattle placenta discarded nationwide, we visited the Ministry repeatedly, proposing and discussing safety and control methods.',
+        extra: 'On February 28, 2018, a revision to the Standards for Biological Raw Materials published in the official gazette permitted the use of cattle placenta, and "cattle" was added as a source for placenta extract in the 2006 Standards of Quasi-drug Ingredients. Today Dard manages placentas collected from cattle farmers in Hokkaido in-house, manufacturing cattle placenta material with safety as the top priority.' },
+      { key: 'horse', label: 'Horse', dropCap: 'H', accent: '#4a7c4e', tint: '#eef3ea', img: 'placenta-horse.jpg', bandImg: 'placenta-horse.jpg',
+        lead: 'orse placenta at Dard comes from draft horses competing in Banei Racing, the world\'s only race of its kind, held in Obihiro, Hokkaido. These draft horses can weigh over a ton — roughly twice the size of a typical thoroughbred.',
+        bandBody: 'The thick placenta that supports their powerful vitality also holds high value as a raw material. Our factory sits in Tokachi, Hokkaido, home to Banei Racing.', extra: 'By handling collection, manufacturing, and quality checks all in-house, we deliver horse placenta material with its freshness and quality intact.' },
+    ];
+    return { thrombinTimeline, placentaAnimals };
+  }
+
+  goStory(material) {
+    this.setState({ page: 'story', storyMaterial: material, mobileNavOpen: false, storyMenuOpen: false, storyAnimal: 'pig' });
+    if (typeof window !== 'undefined') {
+      const h = '#story-' + material;
+      if (window.location.hash !== h) window.history.pushState(null, '', h);
+      this.scrollTop0();
+    }
+  }
+
+  isRocketPixelOpaque(e) {
+    try {
+      const img = e && e.target;
+      if (!img || img.tagName !== 'IMG') return true;
+      const rect = img.getBoundingClientRect();
+      const xRatio = (e.clientX - rect.left) / rect.width;
+      const yRatio = (e.clientY - rect.top) / rect.height;
+      if (!this._rocketCanvasCtx) {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        this._rocketCanvasCtx = ctx;
+      }
+      const px = Math.min(img.naturalWidth - 1, Math.max(0, Math.floor(xRatio * img.naturalWidth)));
+      const py = Math.min(img.naturalHeight - 1, Math.max(0, Math.floor(yRatio * img.naturalHeight)));
+      const data = this._rocketCanvasCtx.getImageData(px, py, 1, 1).data;
+      return data[3] > 15;
+    } catch (err) {
+      return true;
+    }
+  }
+
+  launchRocket(e) {
+    if (this.state.rocketLaunching) return;
+    if (e && !this.isRocketPixelOpaque(e)) return;
+    const wrap = document.querySelector('.rocket-bob-inner');
+    this._rocketBobFrozenTransform = wrap ? getComputedStyle(wrap).transform : 'none';
+    const duration = 750;
+    const start = (typeof performance !== 'undefined') ? performance.now() : Date.now();
+    this.setState({ rocketLaunching: true, rocketProgress: 0 });
+    const tick = () => {
+      const now = (typeof performance !== 'undefined') ? performance.now() : Date.now();
+      const t = Math.min(1, (now - start) / duration);
+      this.setState({ rocketProgress: t });
+      if (t < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        this.go('rocket');
+        this.setState({ rocketLaunching: false, rocketProgress: 0 });
+      }
+    };
+    requestAnimationFrame(tick);
+  }
+
+  goStoryPlacentaAnimal(key) {
+    this.setState({ page: 'story', storyMaterial: 'placenta', mobileNavOpen: false, storyMenuOpen: false, storyAnimal: key });
+    if (typeof window !== 'undefined') {
+      const h = '#story-placenta';
+      if (window.location.hash !== h) window.history.pushState(null, '', h);
+      this.scrollTop0();
+    }
+  }
+
+  go(p) {
+    this.setState({ page: p, sent: false, mobileNavOpen: false });
+    this.pushHash(p);
+    if (typeof window !== 'undefined') this.scrollTop0();
+  }
+
+  goNews(idx) {
+    this.setState({ page: 'newsDetail', newsIdx: idx });
+    this.pushHash('newsDetail', idx);
+    if (typeof window !== 'undefined') this.scrollTop0();
+  }
+
+  backToNewsList() {
+    this.setState({ page: 'home' });
+    this.pushHash('home');
+    if (typeof window !== 'undefined') {
+      this.scrollTop0();
+      setTimeout(() => {
+        const el = document.getElementById('news-section');
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          const y = rect.top + window.scrollY - (window.innerHeight - rect.height) / 2;
+          window.scrollTo({ top: y });
+        }
+      }, 0);
+    }
+  }
+
+  goProductsPlacenta() {
+    this.setState({ page: 'products' });
+    this.pushHash('products');
+    if (typeof window !== 'undefined') {
+      this.scrollTop0();
+      setTimeout(() => {
+        const el = document.getElementById('products-placenta');
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - 88;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }, 80);
+    }
+  }
+
+  heroVideoRef = (el) => {
+    if (el) { el.muted = true; el.loop = true; const p = el.play(); if (p && p.catch) p.catch(() => {}); }
+  };
+
+  renderVals() {
+    const p = this.state.page;
+    const en = this.state.lang === 'en';
+    const wsPre = 'pre-line';
+
+    const JA = {
+      hours: 'お電話でのお問い合わせ（平日 9:00–18:00）', office: '販売事業所', contact: 'お問い合わせ',
+      lblBack: '一覧に戻る',
+      navConcept: '会社方針', navProducts: '製造・OEM', navSafety: '安全への取り組み', navRocket: 'ロケット打上げのご案内', navCompany: '会社概要',
+      navStory: 'ダードストーリー', storyThrombin: 'トロンビン開発の歴史', storyPlacenta: 'プラセンタ原料のご紹介',
+      brandName: 'ダード株式会社', whatIsDardQ: 'ダードとは？', whatIsDard: 'ダードとは？', viewPlacenta: 'プラセンタを見る', viewThrombin: 'トロンビンを見る', rocketBannerLabel: 'ロケット打上げのご案内',
+      storyIntroPart1: '私たちは、これまで利用されず廃棄されてきた命に新たな価値を与え、安全性を追求しながら社会へ還元することを使命としています。', storyIntroEmph: '歩んできた歴史は、品質へのこだわりそのものです。', storyIntroPart2: '「安全・安心」と「未利用副生物の有効利用」。\nその想いを受け継ぎながら、これからも未来へつながる原料づくりを続けてまいります。', storyIntroLead: 'ダードがつくっているのは、単なる原料ではありません。',
+      storyThrombinH: 'トロンビン開発の歴史', storyThrombinBody: '「産業廃棄物だった牛血液を、医薬品原料へ。」\n\n平成2年、当社代表・鎌田に一本の相談が寄せられました。\n「と畜場の汚水処理で最も負担となっている牛血液を、有効利用できないだろうか。」\n当時、牛血液は処理に多大なコストを要する産業廃棄物でした。\nこの相談をきっかけに、平成3年より牛血液を医薬品原料として活用するための研究・開発が本格的に始まりました。\n試行錯誤を重ねた結果、平成4年には牛血液由来トロンビンの製造体制を確立し、未利用副生物の有効利用が現実のものとなりました。\n\n「BSEによる突然の製造停止」\n\nしかし、順調に歩み始めた事業は大きな転機を迎えます。\n平成13年、BSE（牛海綿状脳症）への対応として発出された厚生労働省通知（医薬発第1069号）により、牛由来原料を取り巻く環境は一変しました。\n当社のトロンビン製造も停止を余儀なくされ、と畜場では再び大量の牛血液が産業廃棄物として廃棄される状況となりました。\n\n「行政とともに、安全を証明する挑戦」\n\n「本当に牛血液はもう再利用できないのか。」と寄せられたこの問いに対し、当社は諦めませんでした。\n厚生労働省医薬食品局へ何度も足を運び、安全性や管理方法について繰り返し協議を重ねました。\nその後、国立医薬品食品衛生研究所をはじめとする関係機関で審査が行われ、安全性と品質管理体制が認められたことで、再びトロンビンの製造が可能となりました。\n\n「今日まで受け継がれる品質管理」\n\nこの経験は、現在のダードの品質管理体制の原点です。\n行政機関から直接指導を受けながら構築した厳格な管理体制のもと、私たちは今日まで、安全で信頼性の高い牛由来原料を製造し続けています。',
+      storyPlacentaH: 'プラセンタ原料のご紹介', storyPlacentaBody: '「豚プラセンタ」\n\n鹿児島から始まった未利用副生物の有効利用\n\n豚は年間約2.3回出産し、一度に10頭前後の子豚を産みます。\nそのため胎盤は安定して確保できる一方、多くは利用されず廃棄されていました。\n平成13年、「鹿児島の畜産副生物を有効利用できないか」\nという相談を受けたことが、ダードの豚プラセンタ開発の始まりでした。\n\n「安全」を証明するために\n\nプラセンタを化粧品・医薬部外品原料として利用するためには、安全性を客観的に証明しなければなりません。\n当社は厚生労働省と協議を重ね、採取方法から製造、品質管理に至るまで一つひとつ管理体制を構築しました。\nそして平成16年、豚プラセンタ原料として製品化することに成功しました。\n\n全国へ広がる取り組み\n\n現在では鹿児島県だけでなく、全国47都道府県の養豚農場と連携し、これまで利用されることのなかった胎盤の有効利用に取り組んでいます。\n\n「牛プラセンタ」\n\n本来、最も利用されていたプラセンタ\n\nかつてプラセンタ原料の中心は牛胎盤でした。\nしかしBSE問題の影響により、牛プラセンタは使用できなくなり、市場は豚プラセンタへと移行していきました。\n\n諦めなかった牛プラセンタ\n\n2013年、日本はOIE（現WOAH）よりBSE清浄国に認定されました。\nそれでも牛胎盤の利用は禁止されたままでした。\n全国で廃棄される牛胎盤を有効利用したい。\nその思いから、当社は厚生労働省へ何度も足を運び、安全性や管理方法について提案・協議を重ねました。\n時には厚生労働省から意見や助言を求められながら、制度整備に向けた取り組みを続けました。\n\n2018年、制度改正へ\n\n平成30年（2018年）2月28日。\n官報に掲載された「生物由来原料基準」の改正により、牛胎盤の使用が認められました。\nさらに、「医薬部外品原料規格2006」においても、プラセンタエキスの原料として「ウシ」が追加されました。\n\n北海道から届ける牛プラセンタ\n\n現在、ダードでは北海道の牛農家から採取した胎盤を、自社で一貫管理し、安全性を第一に牛プラセンタ原料を製造しています。\n\n「馬プラセンタ」\n\n北海道・ばんえい競馬の重種馬から\n\nダードが取り扱う馬プラセンタは、北海道帯広市で開催される世界唯一の「ばんえい競馬」で活躍する重種馬の胎盤です。\n重種馬は体重1トンを超えることもある大型馬で、一般的なサラブレッドのおよそ2倍の体格を持ちます。\nその力強い生命力を支える肉厚な胎盤は、馬プラセンタ原料としても高い価値があります。\n\n北海道だからできる原料づくり\n\nばんえい競馬の舞台である北海道十勝には、当社の工場があります。\n原料の採取から製造・品質確認までを一貫して行うことで、鮮度と品質を維持した馬プラセンタをお届けしています。',
+      rocketH1: '轟音は驚きを超える。\n宇宙を見上げる、特別な経験。',
+      rocketBody: '1543年8月25日、種子島に鉄砲が伝来して以来、お米やさつまいも、生け花、文字——\nさまざまな文化や技術のルーツがこの島にあると伝えられています。\nそして現在、種子島は日本の宇宙開発を支えるロケット打上げの地として、多くの人々を魅了しています。\n\n代表取締役・鎌田俊成の生まれ育った種子島で、弊社では長年にわたり、\nご縁のある皆様を種子島宇宙センターでのロケット打上げ見学へご案内してまいりました。\nこれからも、この地ならではの貴重な体験を皆様にお届けしたいと考えております。\n\n島内での移動や宿泊先の手配は弊社が承ります。\n詳しくは営業担当までお気軽にお問い合わせください。',
+      heroTitle: ' 国産という、確かな安心を。 ',
+      heroP: '医薬・化粧・食品そして研究用途まで。\n北海道と鹿児島県から「安心・安全」な原料をお届けします。',
+      prodH: '製造・OEM', viewDetails: '詳しく見る →',
+      pcard1t: '医薬品・医薬部外品原料', pcard1d: '日本薬局方と厳正な自社規格を遵守しています。',
+      pcard2t: '化粧品原料', pcard2d: '動物由来の各種成分に幅広く対応しています。',
+      pcard3t: '健康食品原料・OEM', pcard3d: '形状・数量・容器など、1つ1つの\nご希望を承ります。',
+      pcard4t: '研究用畜産原料', pcard4d: '大学・研究機関向けに新鮮な原料をご指定の規格で製造します。',
+      plH: '国産トロンビン・プラセンタ',
+      plP: '国産であること、そして安全性が担保されていること。\nダードが大切にしていることをかたちにしています。\n原料の安全性・処理履歴を明確にしてご提供します。',
+      newsH: 'お知らせ', photoLabel: 'PHOTO 記事',
+      conceptH1: '会社方針',
+      conceptH2: '畜産副生物の有効利用を通じて、\n安心できる社会へ。',
+      conceptP: '私たちダードは、国産の動物血液・臓器やプラセンタなどを取り扱う原料メーカーです。\n\n「畜産副生物由来の製造専用原料の国産化」を旗印に、\n研究・開発・製造をはじめ、研究用動物臓器や動物由来原料に関するさまざまなニーズにお応えし、\n「安全・安心・安定」を備えた原料を提供することが私たちの役割だと考えています。\n畜産副生物を貴重な資源として有効利用し、原料の安定供給と持続可能な社会の実現に貢献してまいります。',
+      purposeH: '設立目的',
+      purposeP: '尊い命をもって人々に恵みをもたらす家畜動物への感謝を忘れず、未利用副生物の有効利用を広く普及させ、その有効利用を図ることを目的としています。',
+      symbolH: 'シンボルマーク',
+      rocketLink: 'ロケットの打上げについて →',
+      symbolP: 'このシンボルマークには、畜産副生物に新たな価値を見出し、資源として有効に活かしていくという弊社の想いが込められています。\n\n「？」は未知への探求心を、「黄色い円」は資源循環と可能性の広がりを表しています。\n円が閉じていないのは探求心とひらめきが無限大に広がり、',
+      symbolPHighlight: '宇宙へ羽ばたいていこうという志を表しています。',
+      fiveSH: '5S活動',
+      fiveSP: 'ダードの5S活動は、【整理】【整頓】【清掃】【清潔】【しつけ】の基本行動を実行し「業務の効率化」「トラブルの未然防止」「安全性向上」「教育訓練」の推進に努めています。\n\n弊社は医薬品産業および食品産業に関わる企業として、5S活動を通じて信頼される製品の追求を致します。法令を遵守し、研究、生産、そして販売に至るまでの全ての工程で、信頼される品質を恒常的に提供できる会社になることを目指しています。',
+      s5a1k: '整理', s5a1v: '不要なものを捨てる',
+      s5a2k: '整頓', s5a2v: '物がすぐに取り出せる状態にする',
+      s5a3k: '清掃', s5a3v: '常にきれいにする',
+      s5a4k: '清潔', s5a4v: '整理、整頓、清掃を維持する',
+      s5a5k: 'しつけ', s5a5v: '決められたルールを正しく守る習慣をつける',
+      prodH1: '製造・OEM', prodH2: '原料へのこだわりが、\n製品の未来を決める。',
+      prodIntro: '原料の採取から抽出・製造・品質確認に至るまで一貫して管理し、安全性に配慮した製品を安定的に供給しています。\n製品に関するご希望・ご要望は、お気軽にお問い合わせください。\n皆様とともに考えながら、より良い製品づくりに真摯に取り組んでまいります。',
+      item01t: '医薬品製造用原料', item01d: 'トロンビン／胆汁末など。\n日本薬局方規格・自社規格に準拠した製造用原料をご用意します。',
+      item02t: '化粧品製造用原料', item02d: 'プラセンタエキス／コラーゲン／ヒアルロン酸／コンドロイチン硫酸など（医薬部外品原料規格2006）。\n国産・安全性を重視する化粧品メーカー様へ。',
+      item03t: '健康食品製造用原料', item03d: 'プラセンタエキス末／豚胆汁エキス末／馬心筋エキス末／馬睾丸エキス末など。\nサプリメント向け原料の供給・OEM・受託に対応します。',
+      item04t: '研究用畜産原料', item04d: '血液／脳／眼球／歯／甲状腺／腎臓／心臓／脾臓ほか各種臓器・器官など。\n大学・研究機関などにおいて必要な検体をご希望に沿った仕様で提供いたします。',
+      item05t: 'OEM', item05d: '製造専用原料として、\nOEMによるご希望製品の製造をいたします。',
+      oemRow1k: 'トロンビン', oemRow1v: '製造方法、力価、ロット等の指定に対応いたします。',
+      oemRow2k: 'プラセンタ', oemRow2v: '指定規格適合品として製造いたします。取り扱い原料の種類については', oemRow2vLink: 'こちら', oemRow2vAfter: 'をご確認ください。',
+      oemRow3k: '医薬品・化粧品原料', oemRow3v: '指定規格適合品として製造し、貴社の専用容器入り製品に製造いたします。',
+      oemNote: '＊上記以外についてもお気軽にご相談ください。',
+      prodPlH: '国産プラセンタ 豚・牛・馬',
+      pigLabel: '豚', pigD: '日本全国の豚の胎盤を使用。SPF豚という徹底した防疫管理の下で\n飼育された豚の胎盤も取り扱っております。',
+      catLabel: '牛', catD: '2013年のOIEによる日本BSE清浄国宣言から5年間、弊社がウシ由来のプラセンタの安全性を行政に唱え続け、2018年から厳格な管理のもとでの使用が認められました。',
+      horseLabel: '馬', horseD: '世界で唯一！帯広で開催され「ばんえい競馬」で活躍する重種馬由来の胎盤を使用しています。\nそのアミノ酸含有量は豚プラセンタの300倍を誇ります。',
+      safetyH1: '安全への取り組み', safetyH2: '安全は、偶然ではなく仕組みから。',
+      safetyP: '動物由来原料において、何よりも重要なのは「安全の確保」です。\n\nダードでは、自社スタッフが原料の採取・製造・品質確認まで一貫して管理しています。\n国内で定められた規格はもちろん、独自に定めた厳格な品質基準のもと徹底した品質管理を行い、\n安心してご使用いただける原料だけをお届けします。',
+      s1t: '国産の証明', s1d: '国内産地を明確に開示。',
+      s2t: '検査・記録', s2d: '各工程の検査記録を保管。',
+      s3t: 'トレーサビリティ', s3d: '出産から出荷まで生産履歴を追跡。',
+      featH: '弊社の取り組み',
+      featP: '安全衛生面と安定供給の確保を主眼に、衛生的な原料確保のため、厚生労働省の通達や省令等が示す基準を満たすべく、厚生労働省医薬食品局審査管理課、同省同局食品安全部監視安全課および厚生労働省医薬食品局監視指導・麻薬対策課品質指導係の詳細な指導を受け、それを担保するシステムを構築しております。お客様の目に見える形で、国産品の重要性をお届けします。',
+      flowH: 'ご発注いただいてから原料がお手元に届くまでの流れ', flowNote: '※血液・臓器等の場合',
+      step1: 'ご指定の到着日から\n採取日を設定',
+      step2: '自社または\n国内生産者にて採取',
+      step3: '自社拠点で\n抽出・整形・製造',
+      step4: '同一拠点で\n品質検査・記録保管',
+      step5: '指定場所へ出荷\n※最短中1日で到着',
+      companyH1: '会社概要', mapLabel: '', otherH: 'その他事業所',
+      off1t: '東京都：医薬品販売事業所', off1v: '〒111-0052\n東京都台東区柳橋1丁目29番7号　五十栄ビル604号室\nTEL. 03-6413-6813　／　FAX 03-5777-6247（本社共通）',
+      off2t: '北海道：芽室工場', off2v: '〒082-0005\n北海道河西郡芽室町東芽室基線19番38号\nTEL. 0155-62-0194　／　FAX 0155-62-0196',
+      off3t: '鹿児島県：知覧作業所', off3v: '〒891-0912\n鹿児島県南九州市知覧町南別府22361　株式会社JA食肉かごしま南薩工場内\nTEL. 0993-59-3732　／　FAX 0993-29-3741',
+      contactH1: 'お問い合わせ', sentH: '送信ありがとうございました',
+      sentP: '担当者より折り返しご連絡いたします。\nお急ぎの場合はお電話でもお問い合わせください。',
+      lblCompany: '会社名', phCompany: '株式会社◯◯',
+      lblName: 'お名前', phName: '山田 太郎',
+      lblEmail: 'メールアドレス', phEmail: 'example@company.co.jp',
+      lblMsg: 'お問い合わせ内容', phMsg: 'ご希望の原料・用途・数量などをお知らせください。',
+      lblPrivacy: '個人情報の取り扱いについて',
+      privacyNotice: '＜個人情報の利用目的＞\nお客様よりお預かりした個人情報は、以下の目的に限定し利用させていただきます。\n・本サービスに関する顧客管理\n・本サービスの運営上必要な事項のご連絡\n\n＜個人情報の提供について＞\n当社ではお客様の同意を得た場合または法令に定められた場合を除き、\n取得した個人情報を第三者に提供することはいたしません。\n\n＜個人情報の安全管理＞\n当社では、個人情報の漏洩等がなされないよう、適切に安全管理対策を実施します。\n\n＜個人情報の開示･訂正・削除･利用停止の手続について＞\n当社では、お客様の個人情報の開示･訂正･削除・利用停止の手続を定めさせて頂いております。\nご本人である事を確認のうえ、対応させて頂きます。\n個人情報の開示･訂正･削除・利用停止の具体的手続きにつきましては、お電話でお問合せ下さい。',
+      btnSend: '送信する',
+      asideH: 'お電話でのお問い合わせ', asideHours: '営業窓口（平日 9:00–17:00）',
+      asideAddr: '〒111-0052\n東京都台東区柳橋1-29-7\n五十栄ビル604号室',
+      footName: 'ダード株式会社',
+      footAddr: '医薬品販売事業所\n〒111-0052 東京都台東区柳橋1-29-7 五十栄ビル604号室\nTEL 03-6413-6813　／　FAX 03-5777-6247（本社共通）',
+      fConcept: '会社方針', fProducts: '製造・OEM', fSafety: '安全への取り組み', fRocket: 'ロケット打上げのご案内', fCompany: '会社概要', fContact: 'お問い合わせ',
+      profile: [
+        { k: '会社名', v: 'ダード株式会社' },
+        { k: '代表者', v: '代表取締役　鎌田　俊成' },
+        { k: '本社所在地', v: '〒105-0012\n東京都港区芝大門2丁目4番5号　芝ダイヤハイツ405号室\nTEL. 03-5777-6246　／　FAX 03-5777-6247' },
+        { k: '資本金', v: '2,500万円' },
+        { k: '設立', v: '平成12年10月2日' },
+        { k: '従業員数', v: '34名（2025年3月現在）（ダード株式会社【北海道】の25名を併用雇用）\n＊パート含む' },
+        { k: '事業内容', v: '１．医薬品及び化粧品並びに医薬部外品の製造販売及び仲介業\n２．医薬品及び化粧品並びに医薬部外品の開発業務並びにコンサルタント業\n３．食肉製造施設関連の衛生管理に関するコンサルタント業\n４．食肉類の加工販売及び仲介業並びにコンサルタント業\n５．宇宙開発事業に関して発生する業務の受託等\n６．全各項に付随する一切の業務' },
+        { k: '役員構成', v: '代表取締役　鎌田　俊成（兼　ダード株式会社（北海道）代表取締役）\n取締役　　　三浦　光康（弁理士）\n取締役　　　佐山　功　（東　京）\n取締役　　　蔵野　泰裕（北海道）\n取締役　　　大塚　博文（北海道）\n取締役　　　三品　和宏（北海道）\n\n監査役　　　馬場　正博　（東　京）\n監査役　　　瀧川　英之　（東　京）\n監査役　　　米村　りつ子（北海道）' },
+        { k: '取引銀行', v: '三菱東京ＵＦＪ銀行、三井住友銀行、とみん銀行　その他' },
+        { k: '主要関連取引企業', v: 'ダード株式会社（北海道）\n株式会社北海道畜産公社　十勝工場\n株式会社　ＪＡ食肉かごしま\nテルモ株式会社\nフナコシ株式会社\nビタエックス薬品工業株式会社\n株式会社　ジェイ・エム・エス\n新日本薬業株式会社\n　その他医薬品・化粧品関連製造業上場企業多数' },
+        { k: '許認可', v: '医薬品製造業許可（ダード株式会社（北海道））\n医薬部外品製造業許可（ダード株式会社（北海道））\n化粧品製造業許可（ダード株式会社（北海道））\n添加物製造業許可（ダード株式会社（北海道））\n医薬品販売業許可\n食肉処理業の営業許可\n農林水産大臣による製造基準適合確認取得（FAMIC）' },
+      ],
+      news: [
+        { date: '2022.08.01', tag: '採用', title: '薬剤師・工場スタッフを募集しています（東京本社・北海道帯広工場）', body: '東京本社および北海道帯広工場にて、薬剤師・工場スタッフを募集しております。詳細は採用情報ページをご確認ください。' },
+        { date: '2022.07.09', tag: 'メディア', title: 'ばんえい競馬「サタデーBANBA」に馬プラセンタが掲載されました', body: '帯広競馬場のばんえい競馬「サタデーBANBA」にて、弊社の馬プラセンタが紹介されました。' },
+        { date: '2020.03.26', tag: 'お知らせ', title: '弊社が働きかけて使用可能となった胎盤を利用し、牛プラセンタエキスの製造・販売を開始', body: '弊社が関係機関へ働きかけを行い、使用が可能となった胎盤を原料として、牛プラセンタエキスの製造・販売を開始いたしました。' },
+        { date: '2019.03.01', tag: 'お知らせ', title: 'Twitterはじめました（@pr_dard）', body: '公式Twitterアカウント（@pr_dard）での情報発信を開始いたしました。「ダード株式会社」でも検索いただけます。' },
+        { date: '2018.03.23', tag: '製品', title: '牛胎盤由来 化粧品用プラセンタエキスが新たに加わりました', body: '化粧品用途向けに、牛胎盤由来のプラセンタエキスをラインアップに追加いたしました。' },
+        { date: '2018.02.28', tag: 'お知らせ', title: '医薬部外品原料規格の一部改正について（胎盤使用可能に）', body: '平成30年2月28日付の医薬部外品原料規格の一部改正により、胎盤の使用が可能となりました。' },
+        { date: '2017.08.19', tag: 'メディア', title: '準天頂衛星「みちびき3号機」の打ち上げが行われました', body: '種子島宇宙センターより、準天頂衛星「みちびき3号機」を搭載したH-IIAロケットの打ち上げが行われました。' },
+        { date: '2017.04.11', tag: 'メディア', title: '準天頂衛星「みちびき2号機」の打ち上げが行われました', body: '種子島宇宙センターより、準天頂衛星「みちびき2号機」を搭載したH-IIAロケットの打ち上げが行われました。' },
+        { date: '2014.07.14', tag: '製品', title: '食品用 豚胆汁エキスの取扱いを開始しました', body: '食品用途向けに、豚胆汁エキスの取扱いを新たに開始いたしました。' },
+        { date: '2013.09.01', tag: '会社', title: '会社概要の一部変更について（役員および所在地）', body: '役員および所在地について、会社概要の一部を変更いたしました。詳細は会社概要ページをご確認ください。' },
+        { date: '2013.06.01', tag: '会社', title: '北海道畜産公社十勝工場にて委託加工を開始しました', body: '北海道畜産公社十勝工場との連携により、委託加工を開始いたしました。' },
+        { date: '2013.05.30', tag: 'メディア', title: '馬プラセンタに関する取り組みが報道されました', body: '弊社の馬プラセンタに関する取り組みが、報道機関にて紹介されました。' },
+        { date: '2013.05.22', tag: 'メディア', title: 'BSE全頭検査、9県のみ実施継続へ（報道）', body: 'BSE検査の実施体制の見直しについて、報道機関にて取り上げられました。' },
+        { date: '2013.04.20', tag: 'メディア', title: 'ラジオ出演が決定しました（FM79.2）', body: 'FM79.2のラジオ番組への出演が決定いたしました。' },
+        { date: '2013.04.11', tag: 'お知らせ', title: '胎盤の使用に関し、厚生労働省の確認を取得', body: '胎盤の使用について、厚生労働省による確認を取得いたしました。' },
+        { date: '2013.04.04', tag: 'メディア', title: 'BSE検査、7月に緩和へ（報道）', body: 'BSE検査の実施基準緩和について、報道機関にて取り上げられました。' },
+        { date: '2013.02.21', tag: 'メディア', title: '日本、BSE「清浄国」に認定（報道）', body: '日本がBSE清浄国に認定されたことが報道機関にて取り上げられました。' },
+        { date: '2013.02.08', tag: 'メディア', title: 'テレビ番組「ワンダーワンダー」の取材を受けました', body: 'テレビ番組「ワンダーワンダー」より取材を受けました。' },
+        { date: '2013.02.01', tag: '会社', title: '新工場が稼働しました', body: '新工場が稼働を開始いたしました。詳細は会社概要ページをご確認ください。' },
+        { date: '2012.07.03', tag: 'お知らせ', title: 'ホームページをリニューアルしました', body: 'より分かりやすく情報をお伝えできるよう、ホームページのリニューアルを行いました。' },
+      ],
+      navStory2: 'ダードストーリー②',
+      s2Eyebrow: 'Dard Story ②',
+      s2HeroH1: '畜産副生物の有効利用を。\n原料から未来へ。',
+      s2HeroBody: '産業廃棄物として処理されていた副生物に、\n新たな命を吹き込む。\nダードは20年以上にわたり、行政機関とともに安全性を追求しながら、\n日本の畜産資源を未来へつないできました。',
+      s2S1Num: '01', s2S1H: 'すべては一本の相談から始まりました。',
+      s2S1Quote: '「この血液を何とか活かせないだろうか。」\nたった一言から、ダードの挑戦は始まりました。',
+      s2S1Body: '当時、牛血液は大量に廃棄され、処理コストも大きな社会課題でした。\n私たちは、「未利用副生物の有効利用を。」という考えのもと、\n原料として生まれ変わらせるために開発・製造を開始しました。',
+      s2S2Num: '02', s2S2H: '技術だけでは越えられなかった壁',
+      s2S2Body: 'しかし、平成13年。\n世界を震撼させたBSE（狂牛病）が日本でも確認されました。\n牛由来原料は一斉に規制され、当社の製造も停止。\nこれまで積み上げた技術も、事業も、一瞬で失われました。', s2S2Quote: 'それでも、私たちは歩みを止めませんでした。\n行政と協議を重ね、ともに「安全」を築いた経験こそが、\n現在のダードの品質管理の礎となっています。',
+      s2S3Num: '03', s2S3H: '行政とともに築いた「安全」',
+      s2S3Tags: ['採取方法', '製造方法', '品質管理', '保管方法'],
+      s2S3Body: '厚生労働省と協議を重ね、原料及び製品の安全性が認められたことで、\n再びウシ由来原料（トロンビン・プラセンタ）の製造が可能となりました。',
+      s2S4Num: '04', s2S4H: '経験から生まれた品質管理', s2S4Body: '行政とともに安全を築いた経験は、今も品質管理の隨所に息づいています。現在も当時培った姿勢を変わらず貫いています。',
+      s2S4Items: ['原料採取', '製造', '試験・検査'], s2S4Stamp: '自社完結', s2S4Trace: 'トレーサビリティ◎',
+      s2S5Num: '05', s2S5H: '命を無駄にしないという考えは、\nプラセンタへ受け継がれました。',
+      s2Pig: { t: '全国47都道府県へ', b: 'プラセンタ開発は鹿児島から。\n現在は全国の養豚農場と契約。' },
+      s2Cow: { t: 'BSEを乗り越えて', b: 'BSEにより失われた牛プラセンタ。\n制度改正までの歩みとともに。' },
+      s2Horse: { t: '北の大地で世界唯一を', b: '北海道・帯広で開催される、\n世界唯一のばんえい競馬から。' },
+      s2FinalBody: '私たちが届けたいのは、原料ではありません。\n\n命あるものを、最後まで活かすという考え方です。\n\n動物たちからいただいた命を、医薬品や化粧品、健康食品へ。\n安全を第一に。品質を第一に。\nそして、未来へつなぐために。\n\nダードはこれからも、未利用副生物に新たな価値を生み出し続けます。',
+    };
+
+    const EN = {
+      hours: 'Phone (Weekdays 9:00–18:00)', office: 'Sales Office', contact: 'Contact',
+      lblBack: 'Back to list',
+      navConcept: 'About', navProducts: 'Manufacturing & OEM', navSafety: 'Safety', navRocket: 'Rocket Launch', navCompany: 'Company',
+      navStory: 'Dard Story', storyThrombin: 'History of Thrombin Development', storyPlacenta: 'About Placenta Materials',
+      brandName: 'DARD Co., Ltd.', whatIsDardQ: 'What is DARD?', whatIsDard: 'What is DARD', viewPlacenta: 'View Placenta', viewThrombin: 'View Thrombin', rocketBannerLabel: 'Rocket Launch Tour',
+      storyIntroPart1: 'Our mission is to give new value to life that had long gone unused and discarded, pursuing safety while giving back to society.', storyIntroEmph: 'The history we have walked is itself our commitment to quality.', storyIntroPart2: '"Safety and peace of mind" and "making the most of unused byproducts" —\ncarrying that spirit forward, we will keep creating materials that connect to the future.', storyIntroLead: 'What Dard makes is not merely a raw material.',
+      storyThrombinH: 'History of Thrombin Development', storyThrombinBody: '"Turning industrial-waste cattle blood into a pharmaceutical raw material."\n\nIn 1990, our representative Kamada received a single inquiry.\n"Could we find some use for the cattle blood that is the heaviest burden on wastewater treatment at the slaughterhouse?"\nAt the time, cattle blood was industrial waste that cost a great deal to dispose of.\nThat inquiry sparked full-scale research and development, beginning in 1991, into using cattle blood as a pharmaceutical raw material.\nAfter much trial and error, by 1992 we had established a manufacturing system for cattle-blood-derived thrombin, turning the effective use of this unused byproduct into reality.\n\n"A sudden halt to production, caused by BSE"\n\nBut the business that had begun moving forward smoothly faced a major turning point.\nIn 2001, a notice issued by the Ministry of Health, Labour and Welfare (Iyakuhatsu No. 1069) in response to BSE (bovine spongiform encephalopathy) completely changed the environment surrounding cattle-derived materials.\nOur thrombin production was forced to stop, and once again large volumes of cattle blood were discarded as industrial waste at the slaughterhouse.\n\n"A challenge to prove safety, together with regulators"\n\nFaced with the question "Can cattle blood really never be reused?", we did not give up.\nWe visited the Ministry of Health, Labour and Welfare’s Pharmaceutical and Food Safety Bureau again and again, repeatedly discussing safety and management methods.\nReview by the National Institute of Health Sciences and other relevant bodies followed, and once our safety and quality-control systems were recognized, we were able to manufacture thrombin once again.\n\n"Quality control carried forward to this day"\n\nThis experience is the origin of Dard’s quality control system today.\nUnder the strict management system we built with direct guidance from regulators, we continue to this day to manufacture safe, reliable cattle-derived materials.',
+      storyPlacentaH: 'About Placenta Materials', storyPlacentaBody: '"Porcine Placenta"\n\nThe effective use of unused byproducts, starting in Kagoshima\n\nPigs give birth around 2.3 times a year, producing around 10 piglets at a time.\nWhile this means their placentas can be secured more stably than cattle or horses, most were still going unused and discarded.\nIn 2001, we received an inquiry: "Could the livestock byproducts of Kagoshima be put to effective use?" — and that was the start of Dard’s porcine placenta development.\n\nProving "safety"\n\nTo use placenta as a cosmetic or quasi-drug raw material, its safety must be objectively proven.\nWe worked closely with the Ministry of Health, Labour and Welfare, building a management system covering everything from collection methods to manufacturing and quality control.\nIn 2004, we succeeded in commercializing porcine placenta as a raw material.\n\nAn effort spreading nationwide\n\nToday, beyond Kagoshima Prefecture, we work with pig farms across all 47 prefectures, making effective use of placenta that had never been used before.\n\n"Bovine Placenta"\n\nOnce the most widely used placenta\n\nBovine placenta was once the mainstay of placenta raw materials.\nBut due to the impact of the BSE problem, bovine placenta could no longer be used, and the market shifted toward porcine placenta.\n\nA bovine placenta we never gave up on\n\nIn 2013, Japan was certified BSE-free by the OIE (now WOAH).\nEven so, the use of bovine placenta remained banned.\nWanting to make effective use of the bovine placenta being discarded nationwide,\nwe visited the Ministry of Health, Labour and Welfare again and again, proposing and discussing safety and management methods.\nAt times sought out by the Ministry itself for opinions and advice, we continued working toward regulatory reform.\n\nTowards regulatory reform in 2018\n\nOn February 28, 2018,\na revision to the "Standards for Biological Raw Materials" published in the official gazette permitted the use of bovine placenta.\nFurthermore, "cattle" was added as a placenta-extract raw material in the "Japanese Standards of Quasi-Drug Ingredients 2006."\n\nBovine placenta delivered from Hokkaido\n\nToday, Dard manages placenta collected from cattle farmers in Hokkaido entirely in-house, manufacturing bovine placenta raw material with safety as our first priority.\n\n"Equine Placenta"\n\nFrom the draft horses of Hokkaido’s Ban’ei Race\n\nThe equine placenta Dard handles comes from the draft horses that compete in "Ban’ei Racing," held only in Obihiro, Hokkaido — the only race of its kind in the world.\nDraft horses are large animals that can exceed one tonne in weight, roughly twice the size of a typical thoroughbred.\nThe thick placenta that supports their powerful vitality also holds high value as a raw material.\n\nRaw materials only Hokkaido can produce\n\nOur factory is located in Tokachi, Hokkaido, home to Ban’ei Racing.\nBy handling everything from collection to manufacturing and quality checks in one place, we deliver equine placenta with its freshness and quality intact.',
+      rocketH1: 'The roar goes beyond surprise.\nA special moment looking up to space.',
+      rocketBody: 'Since firearms first arrived on Tanegashima Island on August 25, 1543,\nthe island is said to be the birthplace of many cultures and traditions — rice, sweet potatoes, Ikebana flower arrangement, and writing.\nToday, Tanegashima captivates many people as the launch site supporting Japan\u2019s space development.\n\n\nOn Tanegashima, the island where our representative director Kamada Toshinari was born and raised,\nwe have for many years guided those connected to us on tours to view rocket launches at the Tanegashima Space Center.\nWe hope to continue offering this rare, place-only experience to everyone.\n\n\nWe also arrange transportation and accommodation on the island. Please feel free to contact your sales representative for details.',
+      heroTitle: 'Purely domestic. Genuinely reassuring.',
+      heroP: 'For pharmaceuticals, cosmetics, food, and research.\nSafe, reliable raw materials from Hokkaido and Kagoshima.',
+      prodH: 'Products', viewDetails: 'View details →',
+      pcard1t: 'Pharmaceutical & Quasi-drug Materials', pcard1d: 'Manufacturing materials, extracts, powders, and more.',
+      pcard2t: 'Cosmetic Materials', pcard2d: 'Placenta extracts and organ-derived ingredients.',
+      pcard3t: 'Health Food Materials & OEM', pcard3d: 'Supplement materials and contract manufacturing.',
+      pcard4t: 'Livestock Organs for Research', pcard4d: 'Fresh organs for universities and research institutions.',
+      plH: 'Domestic Thrombin & Placenta',
+      plP: 'Being genuinely domestic, and having safety assured —\nthese are the things Dard holds most dear, given form.\nWe provide our materials with clear safety and processing history.',
+      newsH: 'News', photoLabel: 'PHOTO',
+      conceptH1: 'Corporate Policy',
+      conceptH2: 'Through the effective use of livestock by-products,\ntoward a society at ease.',
+      conceptP: 'DARD is a raw-material manufacturer handling domestic animal organs, placenta, and more.\nFrom research and development to manufacturing, we respond to a wide range of needs\nfor research-use animal organs and animal-derived materials,\nand we believe our role is to provide materials built on "safety, reassurance, and stability."\nBy making effective use of livestock by-products as valuable resources, we contribute to a stable supply of raw materials and a sustainable society.',
+      purposeH: 'Founding Purpose',
+      purposeP: 'Never forgetting our gratitude to the livestock that give their precious lives to benefit people, our purpose is to widely promote and realize the effective use of unused by-products.',
+      symbolH: 'Symbol Mark',
+      rocketLink: 'About Our Rocket Launch Tours →',
+      symbolP: 'Our symbol mark embodies our wish to find new value in unused by-products and put them to good use as resources.\n\nThe central "?" represents curiosity toward the unknown, and the circle represents resource circulation and expanding possibility.\nCherishing curiosity and inspiration, we aim to be a company that contributes to society.',
+      symbolPHighlight: '',
+      fiveSH: '5S Activity',
+      fiveSP: 'Through the 5S basics — Sort, Set in order, Shine, Standardize, and Sustain — we work to improve efficiency, prevent trouble, enhance safety, and advance training.\n\nAs a company involved in the pharmaceutical and food industries, we pursue trustworthy products through 5S. We comply with all laws and aim to consistently deliver reliable quality across every process, from research to production to sales.',
+      s5a1k: 'Sort', s5a1v: 'Discard what is unnecessary',
+      s5a2k: 'Set in order', s5a2v: 'Keep things ready to retrieve at once',
+      s5a3k: 'Shine', s5a3v: 'Keep everything clean at all times',
+      s5a4k: 'Standardize', s5a4v: 'Maintain sort, set-in-order, and shine',
+      s5a5k: 'Sustain', s5a5v: 'Build the habit of properly following the rules',
+      prodH1: 'Products & OEM', prodH2: 'Supporting what you create, from the raw material up.',
+      prodIntro: 'We manage everything consistently, from raw-material collection to extraction, manufacturing, and quality checks, stably supplying products made with safety in mind.\nPlease feel free to contact us with any requests or requirements regarding our products.\nWe work earnestly toward better products, thinking things through together with you.',
+      item01t: 'Pharmaceutical Manufacturing Materials', item01d: 'Thrombin, bile powder, and more.\nWe provide manufacturing materials conforming to the Japanese Pharmacopoeia and our own standards.',
+      item02t: 'Cosmetic Manufacturing Materials', item02d: 'Placenta extract, collagen, hyaluronic acid, chondroitin sulfate, and more (Japanese Standards of Quasi-drug Ingredients 2006).\nFor cosmetic makers who value domestic origin and safety.',
+      item03t: 'Health Food Manufacturing Materials', item03d: 'Placenta extract powder, porcine bile extract powder, equine myocardium extract powder, equine testis extract powder, and more.\nWe handle supply, OEM, and contract manufacturing of supplement materials.',
+      item04t: 'Livestock Organs for Research', item04d: 'Blood, brain, eyeballs, teeth, thyroid, kidney, heart, spleen, and various other organs and tissues.\nWe provide the specimens universities and research institutions need, to your specifications.',
+      item05t: 'OEM', item05d: 'As dedicated manufacturing materials, we produce your desired products via OEM.',
+      oemRow1k: 'Thrombin', oemRow1v: 'We adjust to your specified manufacturing method, potency, lot, and other requirements.',
+      oemRow2k: 'Placenta', oemRow2v: 'We manufacture products conforming to your specified standards. Please see ', oemRow2vLink: 'here', oemRow2vAfter: ' for the types of materials we handle.',
+      oemRow3k: 'Pharmaceutical & Cosmetic Materials', oemRow3v: 'We manufacture dedicated cosmetic materials to your standards and fill them into your dedicated containers.',
+      oemNote: '*Please feel free to consult us about anything beyond the above.',
+      prodPlH: 'Domestic Placenta — Pig, Cattle, Horse',
+      pigLabel: 'Pig', pigD: 'Using placenta from pigs across Japan, with stable supply. SPF and other specifications are also available.',
+      catLabel: 'Cattle', catD: 'Five years after the OIE declared Japan BSE-free, our efforts led to bovine placenta being approved for use in 2018. "Cattle" has also been added to the Japanese Standards of Quasi-drug Ingredients 2006.',
+      horseLabel: 'Horse', horseD: 'The only one of its kind in the world! We use placenta from the draft horses that race in Obihiro\u2019s "Banei" horse racing.',
+      safetyH1: 'Commitment to Safety', safetyH2: 'Safety comes from systems, not chance.',
+      safetyP: 'For animal-derived materials, nothing matters more than ensuring safety.\n\nAt DARD, our own staff manage everything consistently, from collecting raw materials to manufacturing and quality checks.\nUnder our own strict quality standards, on top of the requirements set by domestic regulations, we carry out thorough quality control,\nand deliver only materials you can use with peace of mind.',
+      s1t: 'Proof of Domestic Origin', s1d: 'Clearly disclosing the domestic production area.',
+      s2t: 'Inspection & Records', s2d: 'Retaining inspection records for every process.',
+      s3t: 'Traceability', s3d: 'Tracking production history from birth to shipment.',
+      featH: 'Our Initiatives',
+      featP: 'Focusing on health, safety, and stable supply, and to secure hygienic materials, we have built a system that meets the standards set by the Ministry of Health, Labour and Welfare, developed under detailed guidance from the Ministry\u2019s Evaluation and Licensing Division, the Inspection and Safety Division of its Food Safety Department, and the Quality Guidance Section of its Compliance and Narcotics Division. We convey the importance of domestic products in a form our customers can see.',
+      flowH: 'From Order to Delivery', flowNote: '*For blood/organ materials',
+      step1: 'Set the collection date\nto match your arrival date',
+      step2: 'Collected in-house or\nby domestic producers',
+      step3: 'Extract, shape & manufacture\nat our facility',
+      step4: 'Quality inspection &\nrecord keeping on-site',
+      step5: 'Shipped to your location\n*As fast as 2 days after collection',
+      companyH1: 'Company Profile', mapLabel: 'MAP — Head Office', otherH: 'Other Offices',
+      off1t: 'Pharmaceutical Sales Office', off1v: 'Isoei Bldg. 604, 1-29-7 Yanagibashi, Taito-ku, Tokyo 111-0052\nTEL. 03-6413-6813 / FAX 03-5777-6247 (shared with HQ)',
+      off2t: 'DARD Co., Ltd. (Hokkaido) Memuro Plant', off2v: '19-38 Higashi-Memuro Kisen, Memuro-cho, Kasai-gun, Hokkaido 082-0005\nTEL. 0155-62-0194 / FAX 0155-62-0196',
+      off3t: 'Chiran Facility', off3v: 'Inside JA Meat Kagoshima Nansatsu Plant, 22361 Minamibeppu, Chiran-cho, Minamikyushu, Kagoshima 891-0912\nTEL. 0993-59-3732 / FAX 0993-29-3741',
+      contactH1: 'Contact', sentH: 'Thank you for your message',
+      sentP: 'Our team will get back to you shortly.\nIf you are in a hurry, please feel free to call us.',
+      lblCompany: 'Company', phCompany: 'Your company',
+      lblName: 'Name', phName: 'Taro Yamada',
+      lblEmail: 'Email', phEmail: 'example@company.com',
+      lblMsg: 'Message', phMsg: 'Please tell us the materials, uses, and quantities you have in mind.',
+      lblPrivacy: 'Handling of Personal Information',
+      privacyNotice: '<Purpose of Use>\nPersonal information we receive from customers is used only for the following purposes:\n・Customer management related to this service\n・Communications necessary for operating this service\n\n<Provision to Third Parties>\nWe will not provide acquired personal information to third parties except with the customer\u2019s consent or as required by law.\n\n<Safety Management>\nWe implement appropriate safety management measures to prevent leakage of personal information.\n\n<Disclosure, Correction, Deletion, and Suspension of Use>\nWe have established procedures for the disclosure, correction, deletion, and suspension of use of customers\u2019 personal information.\nWe will respond after confirming the identity of the requester.\nFor specific procedures regarding disclosure, correction, deletion, or suspension of use, please contact us by phone.',
+      btnSend: 'Send',
+      asideH: 'Contact by Phone', asideHours: 'Sales desk (Weekdays 9:00–17:00)',
+      asideAddr: 'Isoei Bldg. 604\n1-29-7 Yanagibashi, Taito-ku\nTokyo 111-0052',
+      footName: 'DARD Co., Ltd.',
+      footAddr: 'Isoei Bldg. 604, 1-29-7 Yanagibashi, Taito-ku, Tokyo 111-0052\nTEL 03-6413-6813 / FAX 03-5777-6247',
+      fConcept: 'About', fProducts: 'Manufacturing & OEM', fSafety: 'Safety', fRocket: 'Rocket Launch', fCompany: 'Company', fContact: 'Contact',
+      profile: [
+        { k: 'Company Name', v: 'DARD Co., Ltd.' },
+        { k: 'Representative', v: 'Toshinari Kamada, President & CEO' },
+        { k: 'Head Office', v: 'Shiba Daiya Heights 405, 2-4-5 Shibadaimon, Minato-ku, Tokyo 105-0012, Japan\nTEL. 03-5777-6246 / FAX 03-5777-6247' },
+        { k: 'Capital', v: '25 million yen' },
+        { k: 'Established', v: 'October 2, 2000' },
+        { k: 'Employees', v: '34 (as of March 2025) (jointly employing 25 from DARD Co., Ltd. [Hokkaido])\n*Including part-time staff' },
+        { k: 'Business', v: '1. Manufacture, sale, and brokerage of pharmaceuticals, cosmetics, and quasi-drugs\n2. Development and consulting for pharmaceuticals, cosmetics, and quasi-drugs\n3. Consulting on hygiene management for meat-processing facilities\n4. Processing, sale, brokerage, and consulting for meat products\n5. Contracting of work arising from space-development projects\n6. All operations incidental to the above' },
+        { k: 'Officers', v: 'Toshinari Kamata, President & CEO (also President & CEO of DARD Co., Ltd. [Hokkaido])\nMitsuyasu Miura, Director (Patent Attorney)\nIsao Sayama, Director (Tokyo)\nYasuhiro Kurano, Director (Hokkaido)\nHirofumi Otsuka, Director (Hokkaido)\nKazuhiro Mishina, Director (Hokkaido)\n\nMasahiro Baba, Auditor (Tokyo)\nHideyuki Takigawa, Auditor (Tokyo)\nRitsuko Yonemura, Auditor (Hokkaido)' },
+        { k: 'Banks', v: 'MUFG Bank, Sumitomo Mitsui Banking Corporation, Tomin Bank, and others' },
+        { k: 'Major Partners', v: 'DARD Co., Ltd. (Hokkaido)\nHokkaido Livestock Corporation, Tokachi Plant, Doto Office\nJA Meat Kagoshima Co., Ltd.\nTerumo Corporation\nFunakoshi Co., Ltd.\nVitaX Pharmaceutical Co., Ltd.\nJMS Co., Ltd.\nShin Nihon Yakugyo Co., Ltd.\nand many other listed pharmaceutical and cosmetic manufacturers' },
+        { k: 'Licenses', v: 'Pharmaceutical Manufacturing License (DARD Co., Ltd. [Hokkaido])\nQuasi-drug Manufacturing License (DARD Co., Ltd. [Hokkaido])\nCosmetic Manufacturing License (DARD Co., Ltd. [Hokkaido])\nFood Additive Manufacturing License (DARD Co., Ltd. [Hokkaido])\nPharmaceutical Sales License\nMeat Processing Business License\nManufacturing Standard Conformity Confirmation by the Minister of Agriculture, Forestry and Fisheries (FAMIC)' },
+      ],
+      news: [
+        { date: '2022.08.01', tag: 'Careers', title: 'Now hiring pharmacists and factory staff (Tokyo HQ / Obihiro, Hokkaido Plant)', body: 'We are hiring pharmacists and factory staff at our Tokyo head office and Obihiro, Hokkaido plant. Please see our Careers page for details.' },
+        { date: '2022.07.09', tag: 'Media', title: 'Our equine placenta was featured on Banei racing\u2019s "Saturday BANBA"', body: 'Our equine placenta was featured at the Obihiro Racecourse\u2019s "Saturday BANBA" event.' },
+        { date: '2020.03.26', tag: 'News', title: 'Began manufacturing and selling bovine placenta extract using placenta approved through our efforts', body: 'Through our own outreach to relevant authorities, placenta that was newly approved for use became available, and we began manufacturing and selling bovine placenta extract made from it.' },
+        { date: '2019.03.01', tag: 'News', title: 'We started using Twitter (@pr_dard)', body: 'We began sharing updates on our official Twitter account (@pr_dard). You can also find us by searching "DARD Co., Ltd."' },
+        { date: '2018.03.23', tag: 'Product', title: 'Added a new cosmetic placenta extract derived from bovine placenta', body: 'We added a bovine placenta-derived extract for cosmetic use to our lineup.' },
+        { date: '2018.02.28', tag: 'News', title: 'Partial revision of quasi-drug raw material standards (placenta use now permitted)', body: 'Following a partial revision of the quasi-drug raw material standards dated February 28, 2018, the use of placenta is now permitted.' },
+        { date: '2017.08.19', tag: 'Media', title: 'The Michibiki No. 3 quasi-zenith satellite was launched', body: 'The Michibiki No. 3 quasi-zenith satellite was launched from the Tanegashima Space Center.' },
+        { date: '2017.04.11', tag: 'Media', title: 'The Michibiki No. 2 quasi-zenith satellite was launched', body: 'The Michibiki No. 2 quasi-zenith satellite was launched from the Tanegashima Space Center.' },
+        { date: '2014.07.14', tag: 'Product', title: 'Began handling porcine bile extract for food use', body: 'We began newly handling porcine bile extract for food applications.' },
+        { date: '2013.09.01', tag: 'Company', title: 'Partial changes to company information (officers and address)', body: 'We have made partial changes to our officers and address. Please see the Company page for details.' },
+        { date: '2013.06.01', tag: 'Company', title: 'Started contract processing at the Hokkaido Livestock Corporation Tokachi Plant', body: 'In partnership with the Hokkaido Livestock Corporation Tokachi Plant, we began contract processing.' },
+        { date: '2013.05.30', tag: 'Media', title: 'Our equine placenta initiatives were covered in the press', body: 'Our initiatives related to equine placenta were featured by news media.' },
+        { date: '2013.05.22', tag: 'Media', title: 'BSE testing to continue in only 9 prefectures (press coverage)', body: 'The review of BSE testing scope was covered by news media.' },
+        { date: '2013.04.20', tag: 'Media', title: 'Scheduled to appear on FM79.2 radio', body: 'We are scheduled to appear on an FM79.2 radio program.' },
+        { date: '2013.04.11', tag: 'News', title: 'Obtained confirmation from the Ministry of Health, Labour and Welfare regarding placenta use', body: 'We obtained confirmation from the Ministry of Health, Labour and Welfare regarding the use of placenta.' },
+        { date: '2013.04.04', tag: 'Media', title: 'BSE testing to be relaxed in July (press coverage)', body: 'The planned relaxation of BSE testing standards was covered by news media.' },
+        { date: '2013.02.21', tag: 'Media', title: 'Japan certified as BSE "negligible risk" country (press coverage)', body: 'Japan\u2019s certification as a BSE negligible-risk country was covered by news media.' },
+        { date: '2013.02.08', tag: 'Media', title: 'Featured on the TV program "Wonder Wonder"', body: 'We were interviewed for the TV program "Wonder Wonder."' },
+        { date: '2013.02.01', tag: 'Company', title: 'Our new plant began operations', body: 'Our new plant has begun operations. Please see the Company page for details.' },
+        { date: '2012.07.03', tag: 'News', title: 'Renewed our website', body: 'We renewed our website to better communicate our information.' },
+      ],
+      navStory2: 'Dard Story ②',
+      s2Eyebrow: 'Dard Story ②',
+      s2HeroH1: 'Giving life\'s value\na future.\nFrom raw material to the future.',
+      s2HeroBody: 'Breathing new life into byproducts once treated as industrial waste.\nFor more than 20 years, Dard has worked with regulators to pursue safety,\ncarrying Japan\'s livestock resources into the future.',
+      s2S1Num: '01', s2S1H: 'It all began with a single inquiry.',
+      s2S1Quote: '"Could we find a use for this blood somehow?"\nA single phrase was the start of Dard\'s challenge.',
+      s2S1Body: 'At the time, cattle blood was discarded in large volumes, and disposal costs were a major social issue.\nWe began research to use it as a pharmaceutical raw material, believing it was a resource, not waste.',
+      s2S2Num: '02', s2S2H: 'A wall technology alone could not clear',
+      s2S2Body: 'But then, in 2001,\nBSE (mad cow disease), which shook the world, spread through Japan as well.\nCattle-derived materials were suddenly regulated, and our production stopped.\nThe technology and business we had built were lost in an instant.', s2S2Quote: 'Even so, we did not stop moving forward.\nThat experience became the foundation of Dard\'s quality control today.',
+      s2S3Num: '03', s2S3H: 'Safety, proven together with regulators',
+      s2S3Tags: ['Collection', 'Manufacturing', 'Quality control', 'Storage'],
+      s2S3Body: 'We visited the Ministry of Health, Labour and Welfare repeatedly, discussing safety again and again.\nWe reviewed everything from the ground up, and that effort was recognized,\nallowing us to manufacture cattle-derived materials once more.',
+      s2S4Num: '04', s2S4H: 'Quality Control, Carried Forward', s2S4Body: 'Our experience proving safety together with regulators lives on throughout our quality control today. We continue to uphold the same approach we built back then.',
+      s2S4Items: ['Collection', 'Manufacturing', 'Quality Testing'], s2S4Stamp: 'In-House', s2S4Trace: 'Traceability ✓',
+      s2S5Num: '05', s2S5H: 'The belief in wasting no life\ncarried forward into placenta.',
+      s2Pig: { t: 'To all 47 prefectures', b: 'What began in Kagoshima has spread to pig farms nationwide.' },
+      s2Cow: { t: 'Back again, after regulatory reform', b: 'Cattle placenta, once lost to BSE. Alongside the path to reform, back toward the future.' },
+      s2Horse: { t: 'From the world\'s only Ban\'ei Race', b: 'Obihiro, Hokkaido. Placenta from draft horses competing in Ban\'ei Racing, found nowhere else.' },
+      s2FinalBody: 'What we want to deliver is not a raw material.\n\nIt is a belief in using every life to the fullest.\n\nLife given by animals, carried into medicine, cosmetics, and health foods.\nSafety first. Quality first.\nAnd carried into the future.\n\nDard will keep creating new value from unused byproducts.',
+    };
+
+    const L = en ? EN : JA;
+    const accent = this.props.accent ?? '#1d5566';
+    const pill = this.props.pill ?? true;
+    const br = pill ? '999px' : '8px';
+    const m = this.state.isMobile;
+    const navOpen = this.state.mobileNavOpen;
+
+    const respTop = { hoursDisplay: m ? 'none' : 'inline', topBarPad: m ? '8px 16px' : '7px 28px', phoneTextDisplay: 'inline', topBarDisplay: 'flex', topBarDir: 'row', topBarJustify: 'flex-end', topBarGap: m ? '10px' : '18px', topBarFontSize: m ? '12px' : '13.5px', topBarDividerDisplay: 'block' };
+    const respHeader = { headerPad: m ? '10px 16px' : '14px 24px', navDisplay: m ? 'none' : 'flex', hamburgerDisplay: m ? 'flex' : 'none', mobileMenuDisplay: (m && navOpen) ? 'flex' : 'none', brandSubDisplay: 'block', brandNameSize: m ? '17px' : '22px', logoSize: m ? '32px' : '40px' };
+    const respHero = { heroPad: m ? '48px 20px' : '64px 60px', heroHeight: m ? 'auto' : '528px', heroTitleSize: m ? 'clamp(26px, 7.4vw, 34px)' : '55px', heroPSize: m ? '16px' : '18px' };
+    const resp = {
+      newsPad: m ? '28px 20px 28px' : '40px 60px 40px',
+      sectionPad: m ? '48px 20px' : '80px 60px',
+      sectionPadTight: m ? '48px 20px 16px' : '80px 60px 24px',
+      innerHeroPad: m ? '36px 20px' : '52px 60px',
+      innerHeroTitleSize: m ? 'clamp(24px, 6.4vw, 32px)' : '45px',
+      rocketH1Size: m ? 'clamp(19px, 5.2vw, 27px)' : '35px',
+      prodGrid4: m ? 'repeat(2,1fr)' : 'repeat(4,1fr)',
+      prodGrid3: m ? '1fr' : 'repeat(3,1fr)',
+      placentaGrid: m ? '1fr' : '1fr 1fr', plHSize: m ? 'clamp(20px, 6.2vw, 32px)' : '37px',
+      placentaBandGrid: m ? '1fr' : '1fr 220px',
+      placentaBandImgSize: m ? '100%' : '220px',
+      story2SplitGrid: m ? '1fr' : '1fr 1fr',
+      itemGrid: m ? '1fr' : '280px 1fr',
+      itemTextPad: m ? '0 32px 32px' : '32px 32px 32px 0',
+      itemGridGap: m ? '24px' : '32px',
+      itemImgH: m ? '180px' : '200px',
+      companyGrid: m ? '1fr' : '220px 1fr',
+      contactGrid: m ? '1fr' : '1fr 340px',
+      footerDir: m ? 'column' : 'row',
+      stepsGrid: m ? '1fr' : 'repeat(5,1fr)',
+      productsHeadDir: m ? 'column' : 'row',
+      productsHeadAlign: m ? 'flex-start' : 'flex-end',
+      productsHeadGap: m ? '12px' : '0',
+      sidePad: m ? '20px' : '60px',
+      prodPreviewPad: m ? '0 20px 40px' : '0 60px 40px',
+      contactPad: m ? '40px 20px' : '72px 60px',
+    };
+
+    const items = [
+      { key: 'concept',  label: L.navConcept,  onClick: () => this.go('concept') },
+      { key: 'products', label: L.navProducts, onClick: () => this.go('products') },
+      { key: 'safety',   label: L.navSafety,   onClick: () => this.go('safety') },
+      { key: 'rocket',   label: L.navRocket,   onClick: () => this.go('rocket') },
+      { key: 'company',  label: L.navCompany,  onClick: () => this.go('company') },
+    ];
+    const nav = items.map(i => ({
+      label: i.label,
+      onClick: i.onClick,
+      color: p === i.key ? '#1d5566' : '#4a5145',
+      weight: p === i.key ? '700' : '500',
+      border: p === i.key ? '2px solid var(--brand2,#5e93a1)' : '2px solid transparent',
+      bg: p === i.key ? 'rgba(29,85,102,.08)' : 'transparent',
+      activeClass: p === i.key ? ' is-active' : '',
+    }));
+    const navBefore = nav.slice(0, 1);
+    const navAfter = nav.slice(1);
+
+    return {
+      wsPre,
+      heroVideoRef: this.heroVideoRef,
+      L, nav, accent, br, news: L.news.map((n, idx) => ({ ...n, onClick: () => this.goNews(idx) })), profile: L.profile,
+      ...respTop, ...respHeader, ...respHero, ...resp,
+      isMobile: m,
+      scale: this.state.scale,
+      zoomStyle: 'width:100%;',
+      toggleMobileNav: () => this.toggleMobileNav(),
+      currentNews: L.news[this.state.newsIdx] || L.news[0],
+      backToHome: () => this.backToNewsList(),
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ja' ? 'en' : 'ja' })),
+      toggleLabel: en ? '日本語' : 'English',
+      goHome: () => this.go('home'),
+      goConcept: () => this.go('concept'),
+      goProducts: () => this.go('products'),
+      goProductsPlacenta: () => this.goProductsPlacenta(),
+      goSafety: () => this.go('safety'),
+      goRocket: () => this.go('rocket'),
+      launchRocket: (e) => this.launchRocket(e),
+      rocketLaunchClass: this.state.rocketLaunching ? ' launching' : '',
+      rocketFrozenClass: this.state.rocketLaunching ? ' frozen' : '',
+      rocketBobFreeze: this.state.rocketLaunching ? (this._rocketBobFrozenTransform || 'none') : 'none',
+      rocketImgStyle: (() => {
+        const t = this.state.rocketProgress || 0;
+        const ease = t * t * (3 - 2 * t);
+        const x = 157 * ease;
+        const y = -1793 * ease;
+        const rot = -85 * ease;
+        const scale = 1 - 0.5 * ease;
+        const op = 1 - ease;
+        const clip = 'polygon(93.25% 4.01%, 90.50% 5.01%, 87.88% 6.02%, 86.00% 7.02%, 85.00% 8.02%, 84.00% 9.02%, 83.00% 10.03%, 82.25% 11.03%, 81.38% 12.03%, 80.25% 13.03%, 79.38% 14.04%, 78.38% 15.04%, 77.50% 16.04%, 76.50% 17.04%, 75.88% 18.05%, 75.00% 19.05%, 74.13% 20.05%, 73.38% 21.05%, 72.50% 22.06%, 71.50% 23.06%, 71.00% 24.06%, 69.88% 25.06%, 68.88% 26.07%, 68.13% 27.07%, 67.00% 28.07%, 66.13% 29.07%, 65.13% 30.08%, 64.38% 31.08%, 63.25% 32.08%, 61.88% 33.08%, 60.88% 34.09%, 59.75% 35.09%, 59.00% 36.09%, 58.13% 37.09%, 57.13% 38.10%, 56.13% 39.10%, 55.50% 40.10%, 54.63% 41.10%, 53.75% 42.11%, 52.63% 43.11%, 46.25% 44.11%, 44.75% 45.11%, 44.00% 46.12%, 42.88% 47.12%, 42.13% 48.12%, 41.00% 49.12%, 40.25% 50.13%, 39.38% 51.13%, 38.38% 52.13%, 38.13% 53.13%, 37.63% 54.14%, 37.13% 55.14%, 35.88% 56.14%, 34.50% 57.14%, 32.38% 58.15%, 31.13% 59.15%, 29.50% 60.15%, 28.13% 61.15%, 26.88% 62.16%, 25.50% 63.16%, 25.37% 64.16%, 27.00% 65.16%, 25.75% 66.17%, 24.25% 67.17%, 22.25% 68.17%, 12.75% 69.17%, 12.13% 70.18%, 12.13% 71.18%, 12.38% 72.18%, 8.88% 73.18%, 7.63% 74.19%, 6.50% 75.19%, 6.00% 76.19%, 5.88% 77.19%, 5.75% 78.20%, 6.13% 79.20%, 6.88% 80.20%, 6.25% 81.20%, 4.25% 82.21%, 3.50% 83.21%, 3.25% 84.21%, 3.88% 85.21%, 5.50% 86.22%, 8.13% 87.22%, 7.38% 88.22%, 7.50% 89.22%, 8.00% 90.23%, 9.88% 91.23%, 14.50% 92.23%, 14.37% 93.23%, 14.50% 94.24%, 15.00% 95.24%, 15.88% 96.24%, 20.50% 96.24%, 27.50% 95.24%, 28.75% 94.24%, 29.63% 93.23%, 30.13% 92.23%, 30.38% 91.23%, 30.63% 90.23%, 31.37% 89.22%, 32.38% 88.22%, 32.88% 87.22%, 33.13% 86.22%, 33.13% 85.21%, 33.25% 84.21%, 33.38% 83.21%, 33.25% 82.21%, 33.38% 81.20%, 33.88% 80.20%, 34.50% 79.20%, 35.00% 78.20%, 35.75% 77.19%, 36.38% 76.19%, 36.88% 75.19%, 37.63% 74.19%, 38.38% 73.18%, 42.75% 72.18%, 43.25% 71.18%, 43.75% 70.18%, 44.13% 69.17%, 44.50% 68.17%, 44.88% 67.17%, 45.25% 66.17%, 45.63% 65.16%, 46.00% 64.16%, 46.38% 63.16%, 47.88% 62.16%, 49.63% 61.15%, 50.63% 60.15%, 51.63% 59.15%, 52.75% 58.15%, 53.63% 57.14%, 54.63% 56.14%, 55.88% 55.14%, 56.75% 54.14%, 57.38% 53.13%, 57.50% 52.13%, 57.75% 51.13%, 57.88% 50.13%, 57.38% 49.12%, 57.88% 48.12%, 58.88% 47.12%, 59.75% 46.12%, 60.88% 45.11%, 62.50% 44.11%, 63.38% 43.11%, 64.38% 42.11%, 65.50% 41.10%, 66.25% 40.10%, 67.25% 39.10%, 67.88% 38.10%, 68.88% 37.09%, 69.75% 36.09%, 70.75% 35.09%, 72.00% 34.09%, 72.88% 33.08%, 74.00% 32.08%, 74.88% 31.08%, 75.88% 30.08%, 77.13% 29.07%, 78.38% 28.07%, 79.63% 27.07%, 80.75% 26.07%, 81.88% 25.06%, 83.13% 24.06%, 84.25% 23.06%, 85.38% 22.06%, 86.13% 21.05%, 87.38% 20.05%, 88.38% 19.05%, 89.13% 18.05%, 90.38% 17.04%, 91.38% 16.04%, 92.25% 15.04%, 93.13% 14.04%, 93.88% 13.03%, 94.38% 12.03%, 94.75% 11.03%, 95.13% 10.03%, 95.63% 9.02%, 95.88% 8.02%, 96.38% 7.02%, 96.75% 6.02%, 96.75% 5.01%, 96.50% 4.01%)';
+        const baseW = m ? 63 : 84;
+        return 'width:' + baseW + 'px; height:auto; filter:drop-shadow(0 6px 10px rgba(0,0,0,.25)); clip-path:' + clip + '; -webkit-clip-path:' + clip + '; transform:translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + '); opacity:' + op.toFixed(3) + ';';
+      })(),
+      rocketLabelStyle: this.state.rocketLaunching
+        ? 'background:var(--brand,#1d5566); color:#fbf9f4; font-size:13px; font-weight:700; padding:6px 14px; border-radius:999px; white-space:nowrap; box-shadow:0 4px 10px rgba(0,0,0,.18); display:none;'
+        : 'background:var(--brand,#1d5566); color:#fbf9f4; font-size:13px; font-weight:700; padding:6px 14px; border-radius:999px; white-space:nowrap; box-shadow:0 4px 10px rgba(0,0,0,.18);',
+      goCompany: () => this.go('company'),
+      goContact: () => this.go('contact'),
+      isHome: p === 'home',
+      isNewsDetail: p === 'newsDetail',
+      isConcept: p === 'concept',
+      isProducts: p === 'products',
+      isSafety: p === 'safety',
+      isRocket: p === 'rocket',
+      isCompany: p === 'company',
+      isContact: p === 'contact',
+      isStory: p === 'story',
+      isStory2: p === 'story2',
+      s2Tags: L.s2S3Tags.map(label => ({ label })),
+      goStory2: () => this.go('story2'),
+      isStoryThrombin: p === 'story' && this.state.storyMaterial !== 'placenta',
+      isStoryPlacenta: p === 'story' && this.state.storyMaterial === 'placenta',
+      storyMenuDisplay: this.state.storyMenuOpen ? 'block' : 'none',
+      storyLinkClass: 'nav-link' + (this.state.storyMenuOpen ? ' is-open' : ''),
+      storyBg: (p === 'story' || p === 'story2') ? 'rgba(29,85,102,.08)' : 'transparent',
+      storyActiveClass: (p === 'story' || p === 'story2') ? ' is-active' : '',
+      storyWeight: p === 'story' ? 700 : 500,
+      storyColor: p === 'story' ? (accent) : '#2b312a',
+      storyBorder: p === 'story' ? ('2px solid ' + accent) : '2px solid transparent',
+      storyTabThrombinColor: this.state.storyMaterial !== 'placenta' ? accent : '#8a8f82',
+      storyTabThrombinBorder: this.state.storyMaterial !== 'placenta' ? ('3px solid ' + accent) : '3px solid transparent',
+      storyTabPlacentaColor: this.state.storyMaterial === 'placenta' ? accent : '#8a8f82',
+      storyTabPlacentaBorder: this.state.storyMaterial === 'placenta' ? ('3px solid ' + accent) : '3px solid transparent',
+      openStoryMenu: () => this.setState({ storyMenuOpen: true }),
+      closeStoryMenu: () => this.setState({ storyMenuOpen: false }),
+      goStoryThrombin: () => this.goStory('thrombin'),
+      goStoryPlacenta: () => this.goStory('placenta'),
+      goPigTab: () => this.goStoryPlacentaAnimal('pig'),
+      goCowTab: () => this.goStoryPlacentaAnimal('cow'),
+      goHorseTab: () => this.goStoryPlacentaAnimal('horse'),
+      rocketSegments: this.splitEmphasis(L.rocketBody, ['そして現在、種子島は日本の宇宙開発を支えるロケット打上げの地として、多くの人々を魅了しています。', 'ご縁のある皆様を種子島宇宙センターでのロケット打上げ見学へご案内してまいりました。', '島内での移動や宿泊先の手配は弊社が承ります。']).map(seg => ({ ...seg, bg: seg.bold ? 'linear-gradient(180deg, transparent 62%, #f6d9b8 62%)' : 'none' })),
+      conceptSegments: this.splitEmphasis(L.conceptP, ['畜産副生物由来の製造専用原料の国産化', '安全・安心・安定']),
+      navBefore, navAfter,
+      thrombinTimeline: this.storyData().thrombinTimeline.map(n => ({ ...n, lineDisplay: n.last ? 'none' : 'block', quoteBg: n.color === '#c0392b' ? '#fbe9e6' : '#eef4f2', segments: this.splitEmphasis(n.body, n.emph).map(seg => ({ ...seg, size: seg.bold ? '17px' : '14.5px' })) })),
+      placentaTabSliderLeft: (6 + ['pig','cow','horse'].indexOf(this.state.storyAnimal) * 118) + 'px',
+      placentaAnimals: this.storyData().placentaAnimals.map(a => ({
+        ...a,
+        onClickScrollTop: () => { this.setState({ storyAnimal: a.key }, () => this.scrollTopSmooth()); },
+        active: this.state.storyAnimal === a.key,
+        tabColor: this.state.storyAnimal === a.key ? a.accent : '#8a8f82',
+        tabBorder: this.state.storyAnimal === a.key ? ('3px solid ' + a.accent) : '3px solid transparent',
+        tabBg: this.state.storyAnimal === a.key ? '#fff' : 'transparent',
+        tabShadow: this.state.storyAnimal === a.key ? '0 1px 3px rgba(0,0,0,.08)' : 'none',
+        tabWeight: this.state.storyAnimal === a.key ? 700 : 500,
+        captionEn: a.key.toUpperCase(),
+        onClick: () => this.setPlacentaAnimal(a.key),
+        leadSegments: this.splitEmphasis(a.lead, a.leadEmph),
+        bandSegments: this.splitEmphasis(a.bandBody, a.bandEmph),
+        extraSegments: this.splitEmphasis(a.extra, a.extraEmph),
+      })),
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); if (typeof window !== 'undefined') this.scrollTop0(); },
+    };
+  }
+}
+</script>
+</body>
+</html>
